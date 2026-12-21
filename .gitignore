@@ -16,5 +16,6 @@ employee_memory.db
 .chainlit/translations/
 *.egg-info/
 
-# Claude Code session lock file (per-session PID/timestamp, not project config)
-.claude/scheduled_tasks.lock
+# Claude Code tooling state -- local dev-server config and session lock,
+# not project config other contributors need
+.claude/

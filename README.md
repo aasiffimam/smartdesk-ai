@@ -822,3 +822,7 @@ it's the most precise description of the current design.
   `MAX_RETRIES = 2`), which wasn't true when this limitation was first
   written.
 - No native mobile app (the web chat UI works in a mobile browser).
+
+## License
+
+[MIT](LICENSE)
