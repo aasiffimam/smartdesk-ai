@@ -1,0 +1,294 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T00:00:00.000Z" agent="SmartDesk AI" version="24.0.0" type="device">
+  <diagram name="SmartDesk AI Architecture (as built)" id="smartdesk-architecture-current">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Employee / interface -->
+        <mxCell id="employee" value="Employee" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="webui" value="Chainlit web UI&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;agent/chainlit_app.py — make ui&lt;br&gt;fresh thread_id per browser session (cl.user_session)&lt;br&gt;catches any node failure, replies gracefully instead of crashing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_emp_webui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="employee" target="webui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Orchestration row -->
+        <mxCell id="checkpointer" value="SQLite checkpointer&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;conversation_state.db (SqliteSaver)&lt;br&gt;a thread_id's state survives a process restart&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="100" y="260" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_core" value="LangGraph agent&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;agent/graph.py, agent/nodes.py — SmartDeskState&lt;br&gt;route_from_entry → classify_intent_node →&lt;br&gt;handle_question / check_status / collect_email /&lt;br&gt;confirm_duplicate_override / confirm_ticket&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="260" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="employee_memory" value="Employee memory&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;agent/employee_memory.py — employee_memory.db&lt;br&gt;recognizes a returning employee across different thread_ids, keyed by email&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="900" y="260" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_webui_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="webui" target="agent_core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_core_checkpoint" value="persist / restore state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;startArrow=classic;endArrow=classic;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="agent_core" target="checkpointer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_core_memory" value="recall / remember, by email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;startArrow=classic;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="agent_core" target="employee_memory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Scope guard / classification -->
+        <mxCell id="scope" value="Scope guard&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;classification/classify_query.py — is_in_scope()&lt;br&gt;GPT-4o-mini: is this an IT/HR matter at all?&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="420" width="560" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_core_scope" value="new_question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="agent_core" target="scope">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="classify" value="Classification&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;classification/classify_query.py — classify_question()&lt;br&gt;GPT-4o routes IT Support vs HR Policies&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="530" width="560" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_scope_classify" value="in scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="scope" target="classify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Retrieval gate -->
+        <mxCell id="gate_container" value="Retrieval gate — retrieval/answer_or_escalate.py" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="140" y="630" width="600" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" value="Stage 0 — semantic cache&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;retrieval/semantic_cache.py — embedding similarity ≥ 0.80&lt;br&gt;serves only a cached ESCALATE, never a cached answer&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="170" y="675" width="540" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="threshold" value="Stage 1 — dense threshold&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Chroma cosine similarity ≥ 0.33 (RETRIEVAL_THRESHOLD)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="170" y="755" width="540" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="hybridrerank" value="Stage 2 — hybrid retrieve + LLM re-rank&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;retrieval/hybrid_search.py: dense + BM25 (EnsembleRetriever), top 5&lt;br&gt;retrieval/reranker.py: GPT-4o-mini picks the best of the 5&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="170" y="825" width="540" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="judge" value="Stage 3 — groundedness judge&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;GPT-4o-mini checks the re-ranked top candidate actually resolves the question&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="170" y="915" width="540" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e_classify_cache" value="question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="classify" target="cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cache_threshold" value="miss → continue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="cache" target="threshold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_threshold_rerank" value="≥ 0.33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="threshold" target="hybridrerank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rerank_judge" value="re-ranked top candidate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="hybridrerank" target="judge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Ticketing -->
+        <mxCell id="ticket_agent" value="Ticket agent&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;write: ticketing/ticket_agent.py — GPT-4o drafts summary / description / category / priority,&lt;br&gt;then check_for_duplicate() judges it against the employee's own open tickets&lt;br&gt;read: search by the employee's email, no draft needed&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="530" width="420" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Human-in-the-loop confirmation -->
+        <mxCell id="confirm_container" value="Human-in-the-loop confirmation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="860" y="690" width="420" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="dup_check" value="Duplicate among employee's own open tickets?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="910" y="730" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm_override" value="confirm_duplicate_override&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;plain yes/no: create a new ticket anyway?&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="910" y="850" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm_ticket" value="confirm_ticket&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;shows the draft; approve / cancel / edit (loops back to itself)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="910" y="950" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ticket_dupcheck" value="write: draft + duplicate check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ticket_agent" target="dup_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dup_override" value="yes, a duplicate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="dup_check" target="confirm_override">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dup_confirm" value="no duplicate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="dup_check" target="confirm_ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="775" />
+              <mxPoint x="1250" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_override_confirm" value="proceed anyway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="confirm_override" target="confirm_ticket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confirm_self" value="edit → revise &amp; re-show" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.2;entryX=1;entryY=0.8;" edge="1" parent="1" source="confirm_ticket" target="confirm_ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="964" />
+              <mxPoint x="1270" y="1006" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Jira client -->
+        <mxCell id="jira_client" value="Jira client&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ticketing/jira_client.py — create_ticket, search_tickets_by_email&lt;br&gt;_email_to_label: Jira has no native reporter-by-email field&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1080" width="420" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_confirm_client" value="approve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="confirm_ticket" target="jira_client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ticket_client_read" value="read (status_check)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.67;entryX=1;entryY=0.71;" edge="1" parent="1" source="ticket_agent" target="jira_client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320" y="610" />
+              <mxPoint x="1320" y="1130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Jira MCP server, independent of the agent -->
+        <mxCell id="mcp_client" value="MCP client&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Claude Desktop, Claude Code, or another agent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="530" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="jira_mcp" value="Jira MCP server&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ticketing/mcp_server.py — make jira-mcp&lt;br&gt;create_jira_ticket, find_jira_tickets over stdio&lt;br&gt;independent of this agent; reuses jira_client.py&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#4d7ea8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="650" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcpclient_mcp" value="MCP / stdio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="mcp_client" target="jira_mcp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_client_lib" value="reuses, in-process" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="jira_mcp" target="jira_client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="700" />
+              <mxPoint x="1300" y="1115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Escalation paths into the ticket agent -->
+        <mxCell id="e_cache_ticket" value="hit → ESCALATE (cached)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cache" target="ticket_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="707" />
+              <mxPoint x="770" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_threshold_ticket" value="&lt; 0.33 → ESCALATE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.70;" edge="1" parent="1" source="threshold" target="ticket_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="782" />
+              <mxPoint x="790" y="614" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_judge_ticket" value="not grounded → ESCALATE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.90;" edge="1" parent="1" source="judge" target="ticket_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="947" />
+              <mxPoint x="810" y="638" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_core_ticket_status" value="status_check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="agent_core" target="ticket_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="245" />
+              <mxPoint x="1300" y="245" />
+              <mxPoint x="1300" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Respond, and the paths that lead directly to it -->
+        <mxCell id="respond" value="Respond directly to employee&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;ANSWER (KB text, verbatim) / out-of-scope decline / cancelled ticket&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1420" width="940" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_judge_respond" value="grounded → ANSWER" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="judge" target="respond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="947" />
+              <mxPoint x="40" y="1469" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_scope_respond" value="out of scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="scope" target="respond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="455" />
+              <mxPoint x="60" y="1441" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_override_respond" value="decline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0;" edge="1" parent="1" source="confirm_override" target="respond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="885" />
+              <mxPoint x="1300" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_confirm_respond" value="cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0.95;entryY=0;" edge="1" parent="1" source="confirm_ticket" target="respond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320" y="985" />
+              <mxPoint x="1320" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- External systems -->
+        <mxCell id="chroma" value="Chroma vector store&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;chroma_db/ — built by ingestion/index_kb.py&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1230" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="openai" value="OpenAI API&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;GPT-4o, GPT-4o-mini, text-embedding-3-small&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1230" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="jira_cloud" value="Jira Cloud&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;REST API v3, tickets tagged with an email-derived label&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="1230" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="kb" value="Knowledge base&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;KnowledgeBase/knowledge_base_skynet.json — 410 entries&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1320" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate_chroma" value="dense + BM25 search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="gate_container" target="chroma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate_openai" value="embeddings, rerank, judge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="gate_container" target="openai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_scope_openai" value="scope check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="scope" target="openai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="455" />
+              <mxPoint x="800" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_classify_openai" value="classify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=1;exitY=0.5;entryX=0.57;entryY=0;" edge="1" parent="1" source="classify" target="openai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="565" />
+              <mxPoint x="820" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ticket_openai" value="draft ticket + duplicate check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0;exitY=0.67;entryX=0.64;entryY=0;" edge="1" parent="1" source="ticket_agent" target="openai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="610" />
+              <mxPoint x="840" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_confirm_openai" value="classify reply / revise draft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;dashed=1;exitX=0;exitY=0.5;entryX=0.70;entryY=0;" edge="1" parent="1" source="confirm_ticket" target="openai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="985" />
+              <mxPoint x="855" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_client_jiracloud" value="REST API" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="jira_client" target="jira_cloud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kb_chroma" value="indexed by ingestion/index_kb.py" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="kb" target="chroma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

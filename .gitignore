@@ -1,0 +1,20 @@
+.env
+chroma_db/
+__pycache__/
+*.pyc
+.venv/
+
+# Runtime state created by running the agent, not checked in
+conversation_state.db
+conversation_state.db-shm
+conversation_state.db-wal
+employee_memory.db
+
+# Local caches/history from tooling, regenerated on each run
+.pytest_cache/
+.deepeval/
+.chainlit/translations/
+*.egg-info/
+
+# Claude Code session lock file (per-session PID/timestamp, not project config)
+.claude/scheduled_tasks.lock

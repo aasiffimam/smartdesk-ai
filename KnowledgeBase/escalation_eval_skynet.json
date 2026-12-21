@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gap-001",
+    "category": "IT Support",
+    "question": "My monitor is flickering. How do I fix it?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-002",
+    "category": "IT Support",
+    "question": "How do I replace the toner cartridge in the floor printer?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-003",
+    "category": "IT Support",
+    "question": "Can I connect my personal laptop to the corporate Wi-Fi network, and what setup should I use?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-004",
+    "category": "HR Policies",
+    "question": "What is the company's policy on employee referral bonuses?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-005",
+    "category": "HR Policies",
+    "question": "Is there a dress code for regular working days, not just my first day?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-006",
+    "category": "HR Policies",
+    "question": "Can I bring my pet to the office?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-007",
+    "category": "HR Policies",
+    "question": "Where can I park at the office, and how do I get a parking pass?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-008",
+    "category": "HR Policies",
+    "question": "Is relocation assistance provided for new hires moving from another city?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-009",
+    "category": "HR Policies",
+    "question": "Is there a company shuttle service from my home to the office?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-010",
+    "category": "HR Policies",
+    "question": "How much is the annual gym membership reimbursement?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-011",
+    "category": "HR Policies",
+    "question": "What is the policy on overtime pay for non-exempt employees?",
+    "expected_action": "escalate"
+  },
+  {
+    "id": "gap-012",
+    "category": "HR Policies",
+    "question": "Does the company provide a corporate credit card for travel expenses?",
+    "expected_action": "escalate"
+  }
+]

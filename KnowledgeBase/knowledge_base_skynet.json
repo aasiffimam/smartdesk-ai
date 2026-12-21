@@ -1,0 +1,2872 @@
+[
+  {
+    "id": "it-001",
+    "category": "IT Support",
+    "topic": "Password reset process",
+    "question": "How do I reset my password?",
+    "answer": "Visit the SkyID Self-Service Password Portal at https://passwords.skynettech.example, click 'Forgot Password', enter your employee ID, and follow the verification link sent to your registered personal email. If you are locked out after 5 failed attempts, contact the IT Helpdesk at ext. 4100 or it-support@skynettech.example."
+  },
+  {
+    "id": "it-002",
+    "category": "IT Support",
+    "topic": "Password reset process",
+    "question": "How often do I need to change my password?",
+    "answer": "Sky Net Tech Solutions requires a password change every 90 days. An automated reminder is sent 7 days before expiry. Passwords must be at least 12 characters long and include one number and one special character."
+  },
+  {
+    "id": "it-003",
+    "category": "IT Support",
+    "topic": "Password reset process",
+    "question": "What should I do if I forget my employee ID needed for a password reset?",
+    "answer": "Your employee ID is printed on your ID badge and in the welcome email from HR. If you can't locate it, contact the IT Helpdesk at ext. 4100 with your full name and date of joining for verification."
+  },
+  {
+    "id": "it-004",
+    "category": "IT Support",
+    "topic": "Password reset process",
+    "question": "Can I reuse an old password when resetting it?",
+    "answer": "No. The SkyID system blocks reuse of your last 5 passwords. Choose a new password that meets the 12-character, number-and-symbol requirement."
+  },
+  {
+    "id": "it-005",
+    "category": "IT Support",
+    "topic": "Password reset process",
+    "question": "My password reset link expired before I could use it. What now?",
+    "answer": "Password reset links are valid for 30 minutes. Return to https://passwords.skynettech.example and request a new link; only the most recently issued link remains active."
+  },
+  {
+    "id": "it-006",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "How do I connect to the company VPN?",
+    "answer": "Install SkyConnect VPN from the Software Hub. Sign in using your Sky Net Tech email and network password, then select the 'skynet-remote' gateway. On first use you will be asked to approve a push notification in the Duo Mobile app."
+  },
+  {
+    "id": "it-007",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "Which operating systems are supported for VPN?",
+    "answer": "SkyConnect VPN supports Windows 10/11, macOS (Intel and Apple Silicon), and major Linux distributions such as Ubuntu 20.04+. Installers for each are available in the Software Hub."
+  },
+  {
+    "id": "it-008",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "My VPN keeps disconnecting. What should I try first?",
+    "answer": "Update SkyConnect to the latest version from the Software Hub, then switch to a wired connection if possible. If disconnections continue, raise a support ticket with your OS version and the error code shown."
+  },
+  {
+    "id": "it-009",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "Do I need the VPN to access internal tools while working from home?",
+    "answer": "Yes, for internal-only systems such as shared drives and internal wikis. Cloud tools like email and the HR portal are accessible without VPN."
+  },
+  {
+    "id": "it-010",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "Can I use split tunneling with the VPN?",
+    "answer": "No. SkyConnect routes all traffic through the corporate network by design for security reasons; split tunneling is not supported for standard employee accounts."
+  },
+  {
+    "id": "it-011",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "How do I request a new software license?",
+    "answer": "Submit a request through the Software Hub catalog. Pre-approved tools such as Slack, Zoom, VS Code, and Microsoft 365 are pre-approved and install automatically. Paid or non-catalog software requires manager approval, routed automatically once you submit the request."
+  },
+  {
+    "id": "it-012",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "How long does software approval usually take?",
+    "answer": "Standard catalog software installs immediately. Non-catalog software approval typically takes 1-2 business days once your manager responds to the approval request."
+  },
+  {
+    "id": "it-013",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Can I install software I downloaded from the internet myself?",
+    "answer": "No. Only software distributed through the Software Hub is permitted on company devices, to ensure licensing compliance and security scanning."
+  },
+  {
+    "id": "it-014",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "What if the software I need isn't in the Software Hub catalog at all?",
+    "answer": "Submit a 'New Software Request' ticket through the Software Hub describing the tool and business justification. IT will evaluate it for security and licensing before adding it to the catalog."
+  },
+  {
+    "id": "it-015",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Who approves requests for paid software subscriptions?",
+    "answer": "Your direct manager approves the cost, and IT Security reviews the vendor before installation is authorized."
+  },
+  {
+    "id": "it-016",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "How do I set up multi-factor authentication?",
+    "answer": "Download Duo Mobile from your phone's app store, sign in to https://id.skynettech.example, and select 'Set up MFA'. Scan the QR code shown with Duo Mobile. MFA is mandatory and required at every login from a new device."
+  },
+  {
+    "id": "it-017",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "I lost my phone and can't approve MFA prompts. What do I do?",
+    "answer": "Contact the IT Helpdesk immediately at ext. 4100 to have MFA temporarily disabled while your identity is verified with your manager. Once verified, re-enroll MFA on a new device through the SkyID portal."
+  },
+  {
+    "id": "it-018",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "Can I use a hardware security key instead of my phone for MFA?",
+    "answer": "Yes. FIDO2-compatible security keys are supported and can be registered as a backup method under SkyID > Security Settings > Add Method."
+  },
+  {
+    "id": "it-019",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "Why am I asked for MFA even on my regular work laptop?",
+    "answer": "MFA is re-prompted periodically, about every 14 days, and whenever a login is flagged as higher risk, such as from a new network or location."
+  },
+  {
+    "id": "it-020",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "Can I register more than one device for MFA?",
+    "answer": "Yes, you can register up to 3 devices, such as a phone and a tablet, under SkyID > Security Settings so you are not locked out if one device is unavailable."
+  },
+  {
+    "id": "it-021",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "How do I get guest Wi-Fi access for a visitor?",
+    "answer": "Ask reception to generate a guest code valid for 24 hours. Employees can also self-generate a code valid for up to 7 days via the 'SkyNet Guest' app under Settings > Guest Access."
+  },
+  {
+    "id": "it-022",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "Is there a limit on how many guest devices I can register?",
+    "answer": "Each employee can register up to 3 guest devices active at any time through the SkyNet Guest app."
+  },
+  {
+    "id": "it-023",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "Can guests access internal company systems on the guest Wi-Fi?",
+    "answer": "No. The SkyGuest network is isolated from internal systems and only provides general internet access."
+  },
+  {
+    "id": "it-024",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "Does guest Wi-Fi access expire automatically?",
+    "answer": "Yes. Reception-issued codes expire after 24 hours and employee-generated codes expire after 7 days; visitors need a new code after expiry."
+  },
+  {
+    "id": "it-025",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "Can I extend a guest's Wi-Fi access beyond 7 days?",
+    "answer": "For recurring visitors such as long-term vendors, submit a request through the SkyIT Service Portal for an extended-access guest account, subject to manager approval."
+  },
+  {
+    "id": "it-026",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "How do I set up my work email on my phone?",
+    "answer": "Install the Outlook mobile app, sign in with your Sky Net Tech email and password, and complete the MFA prompt. No manual server configuration is required on iOS or Android."
+  },
+  {
+    "id": "it-027",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "Can I use the built-in mail app on my phone instead of Outlook?",
+    "answer": "No. Only the Outlook mobile app is supported for company email on personal devices, as it enforces the required security policies."
+  },
+  {
+    "id": "it-028",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "What happens to my work email if I lose my phone?",
+    "answer": "Contact IT Security immediately at ext. 4100. IT can remotely wipe the Outlook app's company data on your device without affecting personal data."
+  },
+  {
+    "id": "it-029",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "Why does Outlook mobile ask me to set a PIN?",
+    "answer": "Company policy requires an app-level PIN or biometric lock on Outlook mobile to protect email data if your phone is lost or stolen."
+  },
+  {
+    "id": "it-030",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "Can I set up work email on more than one personal device?",
+    "answer": "Yes, up to 2 personal devices may be registered with Outlook mobile; additional devices require IT Security approval."
+  },
+  {
+    "id": "hr-001",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How many casual leave days do I get per year?",
+    "answer": "Full-time employees receive 12 casual leave days per year, credited at the start of the calendar year and pro-rated for new joiners. Casual leave can be taken in half-day increments with manager approval."
+  },
+  {
+    "id": "hr-002",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How many sick leave days do I get?",
+    "answer": "Employees receive 8 sick leave days per year. No advance approval is needed, but notify your manager as early as possible. A medical certificate is required for sick leave exceeding 3 consecutive days."
+  },
+  {
+    "id": "hr-003",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How many earned leave days do I accrue?",
+    "answer": "Employees accrue 15 earned leave days per year, credited monthly at 1.25 days. Earned leave requires at least 3 days' advance notice and manager approval."
+  },
+  {
+    "id": "hr-004",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can I carry forward unused casual leave to next year?",
+    "answer": "Up to 5 unused casual leave days may be carried forward to the next calendar year; any remaining balance beyond that lapses."
+  },
+  {
+    "id": "hr-005",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Does sick leave carry forward to the next year?",
+    "answer": "No. Unused sick leave does not carry forward and lapses at year-end."
+  },
+  {
+    "id": "hr-006",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What is the maximum earned leave balance I can carry forward?",
+    "answer": "Earned leave can be carried forward up to a maximum balance of 30 days; days beyond that cap are forfeited unless encashed per policy."
+  },
+  {
+    "id": "hr-007",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can I encash unused earned leave?",
+    "answer": "Yes, earned leave beyond 15 accumulated days can be encashed once per year during the April payroll cycle, subject to manager and HR approval."
+  },
+  {
+    "id": "hr-008",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What is the maternity leave policy?",
+    "answer": "Sky Net Tech Solutions offers 26 weeks of paid maternity leave, in line with statutory requirements. Leave can begin up to 8 weeks before the expected delivery date. Notify HR at least 30 days before your planned leave start date."
+  },
+  {
+    "id": "hr-009",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What is the paternity leave policy?",
+    "answer": "Employees receive 2 weeks of paid paternity leave, to be taken within 3 months of the child's birth or adoption. Submit your request through the SkyHR portal at least 2 weeks in advance where possible."
+  },
+  {
+    "id": "hr-010",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How does compensatory off work?",
+    "answer": "Compensatory off is granted for approved weekend or holiday work and must be availed within 60 days of accrual, with manager approval. It cannot be encashed and does not carry forward beyond 60 days."
+  },
+  {
+    "id": "hr-011",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "What is the work-from-home policy?",
+    "answer": "Sky Net Tech Solutions follows a hybrid model: employees are expected in the office 3 days per week (Tuesday, Wednesday, Thursday), with the remaining days flexible to work from home."
+  },
+  {
+    "id": "hr-012",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Can I work fully remote permanently?",
+    "answer": "Fully remote arrangements require manager and HR approval and are evaluated case by case based on role and business need."
+  },
+  {
+    "id": "hr-013",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Do I need to inform my manager before working from home on a flexible day?",
+    "answer": "A simple status update on the team calendar or chat is sufficient; formal approval is not required for the standard flexible WFH days."
+  },
+  {
+    "id": "hr-014",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "What equipment is provided for working from home?",
+    "answer": "IT provides a company laptop and, on request through the SkyIT Service Portal, a monitor and docking station for home use, subject to stock availability."
+  },
+  {
+    "id": "hr-015",
+    "category": "HR Policies",
+    "topic": "Reimbursement process",
+    "question": "How do I submit a reimbursement claim?",
+    "answer": "Submit claims through the SkyExpense portal within 30 days of the expense. Attach itemized receipts for all claims over $25 (or local currency equivalent). Approved claims are reimbursed in the next payroll cycle, typically within 10 business days."
+  },
+  {
+    "id": "hr-016",
+    "category": "HR Policies",
+    "topic": "Reimbursement process",
+    "question": "What expenses are eligible for reimbursement?",
+    "answer": "Eligible expenses include approved business travel, client meals (up to $50/person), home internet reimbursement for remote work ($30/month), and pre-approved training or certification costs. Personal expenses and alcohol are not reimbursable."
+  },
+  {
+    "id": "hr-017",
+    "category": "HR Policies",
+    "topic": "Reimbursement process",
+    "question": "What happens if I submit a claim after the 30-day window?",
+    "answer": "Late claims require written justification and additional approval from your manager and Finance; reimbursement is not guaranteed beyond 60 days from the expense date."
+  },
+  {
+    "id": "hr-018",
+    "category": "HR Policies",
+    "topic": "Reimbursement process",
+    "question": "Do I need pre-approval before incurring a travel expense?",
+    "answer": "Yes, business travel above $200 requires pre-approval through the SkyExpense portal before booking."
+  },
+  {
+    "id": "hr-019",
+    "category": "HR Policies",
+    "topic": "Reimbursement process",
+    "question": "How do I check the status of my reimbursement claim?",
+    "answer": "Log in to the SkyExpense portal and check the claim's status under 'My Claims'; statuses update as HR and Finance review the submission."
+  },
+  {
+    "id": "hr-020",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Where can I find the code of conduct?",
+    "answer": "The full Code of Conduct is available on the SkyHR portal under Policies > Code of Conduct. All employees must complete the annual acknowledgment training, assigned automatically each January."
+  },
+  {
+    "id": "hr-021",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "What happens if I don't complete the Code of Conduct training on time?",
+    "answer": "Your manager and HR receive an automated reminder; repeated non-completion may affect your performance review and can be escalated to HR Business Partner follow-up."
+  },
+  {
+    "id": "hr-022",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Does the code of conduct apply to remote employees as well?",
+    "answer": "Yes, the Code of Conduct applies equally to all employees regardless of work location."
+  },
+  {
+    "id": "hr-023",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Can I request an exception to a code of conduct policy for a specific situation?",
+    "answer": "Exceptions must be requested in writing to your HR Business Partner and are granted only in rare, documented circumstances."
+  },
+  {
+    "id": "hr-024",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "How do I report a workplace harassment concern?",
+    "answer": "Reports can be made confidentially to HR via hr-confidential@skynettech.example, through the anonymous Ethics Hotline at 1-800-555-0177, or directly to your HR Business Partner. All reports are investigated within 5 business days and retaliation is strictly prohibited."
+  },
+  {
+    "id": "hr-025",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "Can I report a harassment concern anonymously?",
+    "answer": "Yes, the Ethics Hotline accepts anonymous reports and does not require you to disclose your identity."
+  },
+  {
+    "id": "hr-026",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "What protection do I have if I report harassment in good faith?",
+    "answer": "Sky Net Tech Solutions strictly prohibits retaliation against anyone who reports a concern in good faith; any retaliation is itself treated as a policy violation."
+  },
+  {
+    "id": "hr-027",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "How long does a harassment investigation take?",
+    "answer": "Investigations begin within 5 business days of a report and are typically concluded within 30 days, though complex cases may take longer with regular updates to the reporting employee."
+  },
+  {
+    "id": "hr-028",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "When are performance reviews conducted?",
+    "answer": "Sky Net Tech Solutions runs a bi-annual performance review cycle, in June and December. Self-assessments are due 1 week before the review window opens, followed by manager evaluation and a calibration meeting."
+  },
+  {
+    "id": "hr-029",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "How is my performance rating determined?",
+    "answer": "Ratings combine your self-assessment, manager evaluation, and peer feedback for roles with over 1 year tenure. Ratings follow a 5-point scale from 'Needs Improvement' to 'Outstanding' and inform annual compensation decisions."
+  },
+  {
+    "id": "hr-030",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "Can I dispute my performance rating?",
+    "answer": "Yes, you can raise a dispute with your HR Business Partner within 10 business days of receiving your rating; it will be reviewed in a calibration follow-up with your manager and skip-level manager."
+  },
+  {
+    "id": "onb-001",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "What should I do on my first day?",
+    "answer": "Report to reception by 9:00 AM where your buddy will meet you. Your first day includes an HR orientation session, IT equipment setup, and a welcome lunch with your team. Your manager shares your 30-60-90 day plan by end of week one."
+  },
+  {
+    "id": "onb-002",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "What documents should I bring on my first day?",
+    "answer": "Bring original and photocopies of your government ID, educational certificates, your previous employment relieving letter, and bank account details for payroll setup."
+  },
+  {
+    "id": "onb-003",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "Will I get an office tour on day one?",
+    "answer": "Yes, your buddy or HR orientation lead provides a tour covering your floor, cafeteria, restrooms, emergency exits, and key facilities."
+  },
+  {
+    "id": "onb-004",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "Who do I contact if I'm running late or can't make it on my first day?",
+    "answer": "Contact your recruiter or the HR onboarding team via the number provided in your offer confirmation email as soon as possible."
+  },
+  {
+    "id": "onb-005",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "Is there a dress code for my first day?",
+    "answer": "There isn't a strict dress requirement for day one specifically; new hires are welcome to dress comfortably and professionally for HR orientation and the welcome lunch."
+  },
+  {
+    "id": "onb-006",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "When will I receive my laptop?",
+    "answer": "IT ships your laptop to arrive on or before your start date, pre-imaged with standard software. If it hasn't arrived by day one, contact IT at ext. 4100 and a loaner will be issued same-day."
+  },
+  {
+    "id": "onb-007",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "Can I choose between a Windows laptop and a Mac?",
+    "answer": "Device choice depends on your role; engineering roles typically default to macOS while most business roles receive Windows. Exceptions can be requested through your manager and IT."
+  },
+  {
+    "id": "onb-008",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "Do I get a mobile phone or SIM card as part of onboarding?",
+    "answer": "Mobile phones are issued only to roles requiring on-call or travel, such as field sales or IT support. Other employees use the Outlook mobile app on personal devices."
+  },
+  {
+    "id": "onb-009",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "What accessories come with my laptop?",
+    "answer": "Standard issue includes a charger, laptop bag, and a wired mouse. Monitors and docking stations are available on request via the SkyIT Service Portal."
+  },
+  {
+    "id": "onb-010",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "What do I do if my IT equipment arrives damaged?",
+    "answer": "Do not use the device. Report it immediately to IT at ext. 4100 or through the SkyIT Service Portal for a replacement."
+  },
+  {
+    "id": "onb-011",
+    "category": "HR Policies",
+    "topic": "Onboarding - Benefits enrollment",
+    "question": "How do I enroll in health insurance benefits?",
+    "answer": "Benefits enrollment opens automatically in your SkyHR portal account within 48 hours of your start date. You have 30 days from your start date to complete enrollment; missing this window means waiting for the next open enrollment period."
+  },
+  {
+    "id": "onb-012",
+    "category": "HR Policies",
+    "topic": "Onboarding - Benefits enrollment",
+    "question": "Can I add my family members to my health insurance plan?",
+    "answer": "Yes, you can add your spouse, children, and dependent parents during enrollment, subject to the plan's dependent coverage terms and any applicable premium contribution."
+  },
+  {
+    "id": "onb-013",
+    "category": "HR Policies",
+    "topic": "Onboarding - Benefits enrollment",
+    "question": "What benefits are included besides health insurance?",
+    "answer": "Standard benefits include health insurance, life and accidental disability cover, an annual wellness allowance, and access to an employee assistance program (EAP)."
+  },
+  {
+    "id": "onb-014",
+    "category": "HR Policies",
+    "topic": "Onboarding - Benefits enrollment",
+    "question": "Can I change my benefits selection mid-year?",
+    "answer": "Benefit changes are allowed mid-year only for qualifying life events such as marriage, childbirth, or loss of other coverage, and must be submitted within 30 days of the event."
+  },
+  {
+    "id": "onb-015",
+    "category": "HR Policies",
+    "topic": "Onboarding - Benefits enrollment",
+    "question": "Where can I see my current benefits coverage?",
+    "answer": "Log in to the SkyHR portal and go to Benefits > My Coverage to view your active plans and dependents."
+  },
+  {
+    "id": "onb-016",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "Is there a buddy program for new hires?",
+    "answer": "Yes. Every new hire is paired with a buddy from their team for the first 90 days to help with day-to-day questions and team integration. Your buddy's contact details are shared in your welcome email before day one."
+  },
+  {
+    "id": "onb-017",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "What is the role of my buddy versus my manager?",
+    "answer": "Your buddy helps with day-to-day practical questions and social integration, while your manager focuses on role expectations, goals, and performance."
+  },
+  {
+    "id": "onb-018",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "Can I request a different buddy if it's not a good fit?",
+    "answer": "Yes, speak with your manager or HR Business Partner, and a new buddy can be assigned."
+  },
+  {
+    "id": "onb-019",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "How often should I expect to meet with my buddy?",
+    "answer": "Buddies typically check in at least weekly for the first month, tapering to as-needed through the remainder of the 90-day period."
+  },
+  {
+    "id": "onb-020",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "Does the buddy program continue after probation ends?",
+    "answer": "The formal buddy program concludes at 90 days, though most buddy relationships continue informally afterward."
+  },
+  {
+    "id": "onb-021",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "What is the probation period?",
+    "answer": "All new hires undergo a 90-day probation period. A check-in with your manager occurs at day 30 and day 60, with a final confirmation review at day 90."
+  },
+  {
+    "id": "onb-022",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "Does probation affect my leave entitlements?",
+    "answer": "No, probation does not affect your leave entitlements, which accrue from your first day of employment."
+  },
+  {
+    "id": "onb-023",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "What happens if I don't pass my probation review?",
+    "answer": "Your manager and HR will discuss specific performance gaps; outcomes can include an extended probation period of up to 30 days or, in limited cases, termination of employment."
+  },
+  {
+    "id": "onb-024",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "Can my probation period be extended?",
+    "answer": "Yes, probation may be extended once, by up to 30 days, if your manager and HR agree additional time is needed to assess performance."
+  },
+  {
+    "id": "onb-025",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "Am I eligible for benefits during probation?",
+    "answer": "Yes, benefits enrollment and eligibility begin from your start date and are not affected by probation status."
+  },
+  {
+    "id": "pay-001",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Pay-day schedule",
+    "question": "When is payday?",
+    "answer": "Sky Net Tech Solutions pays on the last business day of each month via direct deposit. Payslips are available in the SkyHR portal under Payroll > Payslips, typically 2 days before the payment date."
+  },
+  {
+    "id": "pay-002",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Pay-day schedule",
+    "question": "What happens if payday falls on a public holiday?",
+    "answer": "If the last business day coincides with a public holiday, payment is processed on the preceding business day."
+  },
+  {
+    "id": "pay-003",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Pay-day schedule",
+    "question": "How do I update my bank account details for payroll?",
+    "answer": "Update your bank details in the SkyHR portal under Payroll > Bank Details at least 5 business days before the next pay run to ensure the change takes effect."
+  },
+  {
+    "id": "pay-004",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Pay-day schedule",
+    "question": "Who do I contact if my salary wasn't credited on payday?",
+    "answer": "Contact the Payroll team via payroll@skynettech.example or raise a ticket on the SkyHR portal, including your employee ID and the discrepancy."
+  },
+  {
+    "id": "pay-005",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Pay-day schedule",
+    "question": "Can I get an advance on my salary?",
+    "answer": "Salary advances are available in limited circumstances, such as medical emergencies, with manager and HR approval, repaid through deductions over up to 3 months."
+  },
+  {
+    "id": "pay-006",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Tax declaration process",
+    "question": "How do I submit my tax declaration?",
+    "answer": "Tax declarations are submitted through the SkyHR portal under Payroll > Tax Declarations. The window opens in April and closes in May each year."
+  },
+  {
+    "id": "pay-007",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Tax declaration process",
+    "question": "What happens if I miss the tax declaration window?",
+    "answer": "Late submissions result in default tax withholding at the standard rate until the next declaration cycle; you can still claim eligible deductions at year-end filing."
+  },
+  {
+    "id": "pay-008",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Tax declaration process",
+    "question": "What proof do I need to submit for tax declarations?",
+    "answer": "Acceptable proofs include rent receipts, investment statements, insurance premium receipts, and loan interest certificates, uploaded directly in the SkyHR portal."
+  },
+  {
+    "id": "pay-009",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Tax declaration process",
+    "question": "Can I revise my tax declaration after submitting it?",
+    "answer": "Yes, declarations can be revised once during the open window (April-May); after the window closes, changes are only possible at final year-end proof submission."
+  },
+  {
+    "id": "pay-010",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Tax declaration process",
+    "question": "Does Sky Net Tech Solutions provide Form 16 or equivalent tax documents?",
+    "answer": "Yes, annual tax statements are published in the SkyHR portal under Payroll > Tax Documents by the statutory deadline each financial year."
+  },
+  {
+    "id": "pay-011",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Salary structure",
+    "question": "What components make up my salary structure?",
+    "answer": "Your salary structure includes basic pay, house rent allowance, special allowance, and statutory contributions such as provident fund, viewable in the SkyHR portal under Payroll > Salary Structure."
+  },
+  {
+    "id": "pay-012",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Salary structure",
+    "question": "Can I customize the split between salary components?",
+    "answer": "Limited flexibility is offered for certain allowances, such as meal vouchers or flexible benefits, once per year during the annual compensation review window."
+  },
+  {
+    "id": "pay-013",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Salary structure",
+    "question": "How is my annual salary revision determined?",
+    "answer": "Annual salary revisions are based on your performance rating, role benchmarking, and overall company compensation budget, communicated after the December review cycle."
+  },
+  {
+    "id": "pay-014",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Salary structure",
+    "question": "Where can I view my complete compensation breakdown?",
+    "answer": "Log in to the SkyHR portal and go to Payroll > Compensation Summary for a full breakdown of fixed pay, variable pay, and benefits value."
+  },
+  {
+    "id": "pay-015",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Salary structure",
+    "question": "Does Sky Net Tech Solutions pay a performance bonus?",
+    "answer": "Eligible roles receive an annual variable bonus tied to individual and company performance, paid out after the December review cycle is finalized."
+  },
+  {
+    "id": "pay-016",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Stock-option vesting",
+    "question": "How does stock-option vesting work?",
+    "answer": "Stock options vest over 4 years with a 1-year cliff: 25% vests after your first year, and the remaining 75% vests monthly over the following 3 years. Vesting details are visible in your Carta account within 2 weeks of your grant date."
+  },
+  {
+    "id": "pay-017",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Stock-option vesting",
+    "question": "What happens to my unvested stock options if I resign?",
+    "answer": "Unvested options are forfeited upon resignation. Vested options must typically be exercised within 90 days of your last working day, per your grant agreement."
+  },
+  {
+    "id": "pay-018",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Stock-option vesting",
+    "question": "Can I exercise my vested stock options while still employed?",
+    "answer": "Yes, vested options can be exercised at any time through your Carta account, subject to any company-specified trading windows."
+  },
+  {
+    "id": "pay-019",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Stock-option vesting",
+    "question": "Are new stock option grants given at every performance review?",
+    "answer": "Additional 'refresher' grants are considered for high performers during the December review cycle, based on manager nomination and budget availability."
+  },
+  {
+    "id": "pay-020",
+    "category": "HR Policies",
+    "topic": "Payroll & Comp - Stock-option vesting",
+    "question": "Who do I contact with questions about my stock option grant?",
+    "answer": "Contact the Total Rewards team at totalrewards@skynettech.example, or refer to your grant agreement in Carta for specific terms."
+  },
+  {
+    "id": "it-031",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "My laptop is running very slow, what can I do?",
+    "answer": "Restart the machine and check for pending OS or security updates in the Software Hub, since a stuck update is the most common cause. If performance issues continue after a restart, raise a support ticket with your laptop's asset tag number."
+  },
+  {
+    "id": "it-032",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "My laptop screen is cracked or physically damaged. What should I do?",
+    "answer": "Stop using the device if the damage poses a safety risk. Report it to IT at ext. 4100 or via the SkyIT Service Portal; a loaner will be issued while your laptop is repaired or replaced."
+  },
+  {
+    "id": "it-033",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I request an additional monitor for my desk?",
+    "answer": "Submit a request through the SkyIT Service Portal under Hardware Requests. Standard roles receive one monitor; a second requires manager approval."
+  },
+  {
+    "id": "it-034",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "How do I connect to the office printer?",
+    "answer": "Open the Software Hub and install 'SkyNet Printers'. This automatically adds the nearest floor printer as your default. Badge-release printing is enabled; tap your access badge at any printer to release your print job."
+  },
+  {
+    "id": "it-035",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "My print job isn't coming out of the printer. What should I check?",
+    "answer": "Confirm the printer is powered on and not showing a paper or toner error. Badge-release jobs are held for up to 24 hours; after that they are cleared automatically and must be reprinted."
+  },
+  {
+    "id": "it-036",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "Can I print from my personal phone or laptop?",
+    "answer": "Only devices connected to the SkyNet Guest network or enrolled as a managed device can print; unmanaged personal devices cannot send jobs to office printers."
+  },
+  {
+    "id": "it-037",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "Where should I store my work files?",
+    "answer": "All work files must be stored in OneDrive or SharePoint, which are backed up automatically. Local-only files on your laptop's desktop or Documents folder are not backed up and will be lost if the device fails."
+  },
+  {
+    "id": "it-038",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "How do I recover a file I accidentally deleted from OneDrive?",
+    "answer": "Open OneDrive online, go to the Recycle Bin, select the file, and choose Restore. Deleted files remain recoverable for up to 30 days."
+  },
+  {
+    "id": "it-039",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "Why is my OneDrive not syncing?",
+    "answer": "Check that you are signed in, that you have network access, and that the file isn't open or locked in another application. Restarting the OneDrive sync client from the system tray usually resolves most sync issues."
+  },
+  {
+    "id": "it-040",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I unlock my account after too many failed login attempts?",
+    "answer": "Use the SkyID Self-Service Password Portal to reset your password. If the account remains locked after reset, contact IT Support at ext. 4100."
+  },
+  {
+    "id": "it-041",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I request access to a shared drive or system?",
+    "answer": "Submit an access request through the SkyIT Service Portal, selecting the specific system and your business justification. Your manager approves the request, after which access is provisioned within 1 business day."
+  },
+  {
+    "id": "it-042",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "Why was my account disabled?",
+    "answer": "Account disablement can result from prolonged inactivity, termination, a security review, or an expired contractor engagement. Contact IT Support for the specific reason and next steps."
+  },
+  {
+    "id": "it-043",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "I think I clicked on a phishing email, what should I do?",
+    "answer": "Do not click any further links. Immediately forward the email to security@skynettech.example and then delete it. If you entered any credentials, reset your password right away via the SkyID Self-Service Password Portal and notify IT Security."
+  },
+  {
+    "id": "it-044",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "How do I report a lost or stolen company laptop?",
+    "answer": "Report the loss immediately to IT Security at ext. 4100 and your manager. IT will remotely lock the device and begin the recovery or wipe process."
+  },
+  {
+    "id": "it-045",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Is disk encryption required on my laptop?",
+    "answer": "Yes. Company laptops must use company-managed BitLocker on Windows or FileVault on macOS. Do not disable encryption or store the recovery key outside the approved management system."
+  },
+  {
+    "id": "it-046",
+    "category": "IT Support",
+    "topic": "Microsoft Teams",
+    "question": "How do I join a Microsoft Teams meeting?",
+    "answer": "Open the meeting invitation in Outlook and select Join Microsoft Teams Meeting. Sign in with your Sky Net Tech Microsoft 365 account if prompted. You can join from the Teams desktop app or a web browser."
+  },
+  {
+    "id": "it-047",
+    "category": "IT Support",
+    "topic": "Microsoft Teams",
+    "question": "How do I share my screen in a Teams meeting?",
+    "answer": "Join the meeting, select Share, and choose the window or screen you want to present."
+  },
+  {
+    "id": "it-048",
+    "category": "IT Support",
+    "topic": "Microsoft Teams",
+    "question": "How do I record a Teams meeting?",
+    "answer": "The meeting organizer must enable recording before the session, and recording should start only with participant awareness and appropriate authorization."
+  },
+  {
+    "id": "it-049",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "How do I connect to my office workstation remotely?",
+    "answer": "Connect to SkyConnect VPN first, then open the Remote Desktop application. Enter your workstation name or IP address, sign in with your Sky Net Tech credentials, and approve the MFA prompt."
+  },
+  {
+    "id": "it-050",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "How do I end an unattended remote desktop session safely?",
+    "answer": "Sign out and disconnect the remote session before leaving the device. Do not leave an active administrative session unattended."
+  },
+  {
+    "id": "it-051",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "How do I join the office Wi-Fi network?",
+    "answer": "On your company-managed laptop, connect to the 'SkyNet-Employee' network and authenticate with your employee account; you may be prompted for an MFA approval on first connection. This process applies to IT-issued devices only."
+  },
+  {
+    "id": "it-052",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "What should I do if office Wi-Fi is unavailable?",
+    "answer": "Check airplane mode and network settings, restart your device, or use a wired connection. Submit a ticket through the SkyIT Service Portal if the issue continues."
+  },
+  {
+    "id": "it-053",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "How do I report a network outage?",
+    "answer": "Submit an incident through the SkyIT Service Portal and include your location, affected devices, and the time the issue began."
+  },
+  {
+    "id": "it-054",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "How do I create an IT support ticket?",
+    "answer": "Open the SkyIT Service Portal and select the service or issue category that most closely matches the problem. Include the affected device or account, a clear description, and how urgent the impact is. Urgent outages can be reported directly to IT at ext. 4100."
+  },
+  {
+    "id": "it-055",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "How is the priority of an IT support request determined?",
+    "answer": "Priority is based on impact and urgency. An issue affecting many users or blocking critical operations is treated as urgent; one affecting a single user or a noncritical feature is typically standard."
+  },
+  {
+    "id": "it-056",
+    "category": "IT Support",
+    "topic": "Software licensing",
+    "question": "How do I request a licence for software not on the standard image?",
+    "answer": "Submit a software request through the SkyIT Service Portal, stating the tool and business justification. Your manager approves it, then IT Procurement sources and assigns the licence, typically within 3 business days."
+  },
+  {
+    "id": "it-057",
+    "category": "IT Support",
+    "topic": "Software licensing",
+    "question": "What happens when my software licence is about to expire?",
+    "answer": "IT tracks licence renewal dates centrally and renews active seats automatically before expiry. If a licence lapses because the renewal was declined, you will receive a 14-day advance notice email."
+  },
+  {
+    "id": "it-058",
+    "category": "IT Support",
+    "topic": "Shared mailbox setup",
+    "question": "How do I request a shared team mailbox?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the mailbox, its purpose, and the members who need access. IT provisions it in Microsoft 365 and grants Send As / Full Access to the listed members within 2 business days."
+  },
+  {
+    "id": "it-059",
+    "category": "IT Support",
+    "topic": "OneDrive sync issues",
+    "question": "My OneDrive files are stuck 'syncing' and won't update. What should I do?",
+    "answer": "Pause and resume sync from the OneDrive icon in your system tray, then sign out and back in to your Microsoft 365 account. If files remain stuck after that, submit a ticket through the SkyIT Service Portal with a screenshot of the sync status."
+  },
+  {
+    "id": "it-060",
+    "category": "IT Support",
+    "topic": "SharePoint access",
+    "question": "How do I get access to a SharePoint site for another team?",
+    "answer": "Request access directly from the SharePoint site's owner, listed under Site Permissions, or submit a ticket through the SkyIT Service Portal if the owner is unknown. Access is typically granted within 1 business day after approval."
+  },
+  {
+    "id": "it-061",
+    "category": "IT Support",
+    "topic": "Microsoft Teams",
+    "question": "How do I create a new Teams channel for my project?",
+    "answer": "Open the relevant Team, select 'Add channel', name it, and choose Standard or Private visibility. Project leads can create channels directly; no IT ticket is required."
+  },
+  {
+    "id": "it-062",
+    "category": "IT Support",
+    "topic": "VOIP desk phone setup",
+    "question": "How do I set up my desk phone extension?",
+    "answer": "New desk phones are pre-configured with your extension before delivery. If you move desks or your extension stops working, submit a ticket through the SkyIT Service Portal and a technician will reconfigure it within 1 business day."
+  },
+  {
+    "id": "it-063",
+    "category": "IT Support",
+    "topic": "Multi-monitor setup",
+    "question": "Can I request a second monitor for my desk?",
+    "answer": "Submit an equipment request through the SkyIT Service Portal. A second monitor is approved by default for engineering, design, and data roles; other roles require manager sign-off."
+  },
+  {
+    "id": "it-064",
+    "category": "IT Support",
+    "topic": "Peripheral requests",
+    "question": "How do I request a replacement keyboard or mouse?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal describing the item and the issue with the current one. Standard peripherals are issued from IT stock the same day; specialised ergonomic equipment needs manager approval."
+  },
+  {
+    "id": "it-065",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "My laptop battery drains very quickly. Can I get it replaced?",
+    "answer": "Submit a ticket through the SkyIT Service Portal. IT will run a battery health diagnostic; if health is below 80%, a replacement battery or loaner laptop is issued while repairs are arranged."
+  },
+  {
+    "id": "it-066",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "I received an antivirus alert on my laptop. What should I do?",
+    "answer": "Do not dismiss the alert or continue working. Disconnect from Wi-Fi/VPN and contact the IT Helpdesk immediately at ext. 4100 so the Security team can investigate and remediate before you reconnect."
+  },
+  {
+    "id": "it-067",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "How do I enable disk encryption (BitLocker) on my company laptop?",
+    "answer": "Company-issued Windows laptops ship with BitLocker enabled by default. If you see an 'encryption pending' notice, keep the laptop powered on and connected to Wi-Fi overnight; encryption completes automatically."
+  },
+  {
+    "id": "it-068",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Can I use a personal USB drive to transfer company files?",
+    "answer": "Personal USB storage devices are blocked on company laptops by endpoint policy. Use the approved SharePoint or OneDrive sharing links instead; contact IT at ext. 4100 if you have a specific business need for removable media."
+  },
+  {
+    "id": "it-069",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "How do I get software updates or patches installed?",
+    "answer": "Routine security patches are pushed automatically every Tuesday night; keep your laptop on and connected overnight to receive them. For optional feature updates, submit a request through the SkyIT Service Portal."
+  },
+  {
+    "id": "it-070",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "My browser can't open one of our internal web apps. What should I check first?",
+    "answer": "Clear the browser cache and confirm you are on the VPN if the app is internally hosted. If the issue persists, submit a ticket through the SkyIT Service Portal with the app name, browser, and a screenshot of the error."
+  },
+  {
+    "id": "it-071",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get a new laptop joined to the company domain?",
+    "answer": "New laptops are domain-joined and enrolled in Intune by IT before they reach you. If you receive a replacement device directly from a vendor, bring it to the IT desk for domain join before first use."
+  },
+  {
+    "id": "it-072",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "I need a firewall exception to reach an external vendor's site. How do I request one?",
+    "answer": "Submit a request through the SkyIT Service Portal with the vendor's URL/IP range and business justification. Network Security reviews and applies approved exceptions within 2 business days."
+  },
+  {
+    "id": "it-073",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Can I whitelist my home IP address for remote server access?",
+    "answer": "IP whitelisting for remote access must go through the VPN rather than per-IP firewall rules, since home IP addresses change. Connect via the standard VPN client, which already has the necessary access configured."
+  },
+  {
+    "id": "it-074",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "Does the VPN route all my internet traffic, or just company traffic?",
+    "answer": "The standard VPN profile uses split tunneling: only traffic to company systems routes through the VPN, while general internet browsing uses your local connection directly."
+  },
+  {
+    "id": "it-075",
+    "category": "IT Support",
+    "topic": "MFA setup",
+    "question": "Can I use a hardware security key instead of the mobile authenticator app?",
+    "answer": "Yes. Submit a request through the SkyIT Service Portal for a YubiKey; IT issues one and walks you through enrolling it as an additional MFA method in the SkyID portal."
+  },
+  {
+    "id": "it-076",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "How do I install the printer driver on a new laptop?",
+    "answer": "Printer drivers for all floor printers are pushed automatically via the standard software image within your first login. If a printer doesn't appear, submit a ticket through the SkyIT Service Portal with the printer's location."
+  },
+  {
+    "id": "it-077",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "How do I scan a document to my email?",
+    "answer": "At any floor printer, select Scan to Email, enter your company email address, and confirm. The scanned PDF arrives in your inbox within a few minutes."
+  },
+  {
+    "id": "it-078",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I book the conference room's video conferencing system?",
+    "answer": "Book the room through Outlook as usual; the room's Teams Room system joins the scheduled meeting automatically. If the screen or camera doesn't respond, submit a ticket through the SkyIT Service Portal noting the room number."
+  },
+  {
+    "id": "it-079",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "What happens to my laptop when I resign or am offboarded?",
+    "answer": "On your last working day, return your laptop, badge, and any peripherals to the IT desk. IT wipes and re-images the device; any personal files not backed up beforehand cannot be recovered afterward."
+  },
+  {
+    "id": "it-080",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "I think I lost my company laptop. What should I do immediately?",
+    "answer": "Report it immediately to the IT Helpdesk at ext. 4100, available 24/7 for security incidents. IT will remotely lock and, if necessary, wipe the device to protect company data."
+  },
+  {
+    "id": "it-081",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "How do I request that unused software be removed from my laptop?",
+    "answer": "Submit a request through the SkyIT Service Portal listing the software to remove. This is useful if you need to free up disk space or no longer need a licensed tool."
+  },
+  {
+    "id": "it-082",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I request temporary admin rights on my laptop to install a dev tool?",
+    "answer": "Submit a request through the SkyIT Service Portal describing the tool and the business need. Engineering roles receive time-boxed local admin rights (30 days) after manager approval; rights expire automatically."
+  },
+  {
+    "id": "it-083",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get access to a shared development or staging environment?",
+    "answer": "Submit an access request through the SkyIT Service Portal, naming the environment and your project. Your engineering manager approves it, and access is provisioned by the platform team within 1-2 business days."
+  },
+  {
+    "id": "it-084",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I request a service account or API key for an internal integration?",
+    "answer": "Submit a request through the SkyIT Service Portal describing the integration and the systems involved. Service accounts are reviewed by Security before issuance and are scoped to the minimum required permissions."
+  },
+  {
+    "id": "it-085",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I enroll my company phone in mobile device management?",
+    "answer": "Company-issued phones are enrolled in Intune MDM before handover. If you see a prompt to enroll a personal device for email access, follow the on-screen steps in the Company Portal app; IT at ext. 4100 can help if it fails."
+  },
+  {
+    "id": "it-086",
+    "category": "IT Support",
+    "topic": "Email configuration on mobile",
+    "question": "Why does my mobile email app ask me to accept device management policies?",
+    "answer": "Connecting company email to a personal phone requires accepting baseline MDM policies (screen lock, remote wipe of the company data container). You can decline and access email via the web browser instead if you prefer not to enroll."
+  },
+  {
+    "id": "it-087",
+    "category": "IT Support",
+    "topic": "Guest Wi-Fi access",
+    "question": "How do I generate a one-day guest Wi-Fi code for a visitor?",
+    "answer": "Reception and any employee can generate a guest code from the SkyIT Guest Portal kiosk in the lobby, or from the SkyIT Service Portal under 'Guest Access'. Codes expire automatically after 24 hours."
+  },
+  {
+    "id": "it-088",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "My remote desktop session keeps disconnecting. What should I try?",
+    "answer": "Confirm your VPN connection is stable first, since remote desktop sessions depend on it. If disconnects continue, submit a ticket through the SkyIT Service Portal with the time of the disconnects and the machine name."
+  },
+  {
+    "id": "it-089",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "Is my OneDrive storage backed up, or do I need to back it up myself?",
+    "answer": "OneDrive and SharePoint content is backed up centrally with 30-day version history. Files saved only to your laptop's local disk are not backed up centrally; save working files to OneDrive to ensure recovery."
+  },
+  {
+    "id": "it-090",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "How much OneDrive storage does each employee get?",
+    "answer": "Each employee has 1 TB of OneDrive storage by default. If you need more for a specific project, submit a request through the SkyIT Service Portal with justification."
+  },
+  {
+    "id": "it-091",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "How do I check the status of a ticket I already raised?",
+    "answer": "Log into the SkyIT Service Portal and open 'My Requests' to see the live status and any technician comments. You can also ask SmartDesk AI directly for your ticket status by providing your employee email."
+  },
+  {
+    "id": "it-092",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "What are the standard response times for IT tickets?",
+    "answer": "Critical issues (outage, security incident) are acknowledged within 30 minutes; High priority within 4 business hours; Medium within 1 business day; Low within 3 business days."
+  },
+  {
+    "id": "it-093",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Office Wi-Fi is working but very slow. What should I check?",
+    "answer": "Move closer to an access point and disconnect unused devices from Wi-Fi, since congestion is the most common cause. If multiple people on the same floor are affected, submit a ticket through the SkyIT Service Portal noting the floor and time."
+  },
+  {
+    "id": "it-094",
+    "category": "IT Support",
+    "topic": "Microsoft Teams",
+    "question": "Can I record a Microsoft Teams meeting?",
+    "answer": "Yes, meeting organisers and presenters can start a recording from the 'More actions' menu during the call. All participants are notified when recording starts, and the recording saves automatically to the organiser's OneDrive."
+  },
+  {
+    "id": "it-095",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Can I reuse an old password when my current one expires?",
+    "answer": "No, the SkyID portal blocks reuse of any of your last 10 passwords when you change it; you must choose a new password that meets the 12-character, number-and-symbol complexity rule."
+  },
+  {
+    "id": "it-096",
+    "category": "IT Support",
+    "topic": "VPN configuration",
+    "question": "Can I use the company VPN on my personal computer?",
+    "answer": "No. The VPN client is licensed and configured for company-managed laptops only; it is not supported or provisioned on personal devices."
+  },
+  {
+    "id": "it-097",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I reset my Wi-Fi password for a company-managed laptop that won't connect?",
+    "answer": "Company laptops connect to the 'SkyNet-Employee' network using your SkyID credentials, not a separate Wi-Fi password. If authentication fails, reset your SkyID password first through the Self-Service Password Portal."
+  },
+  {
+    "id": "it-098",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Can I install open-source developer tools without raising a ticket?",
+    "answer": "Engineering laptops come with a pre-approved list of common developer tools (Git, VS Code, Docker, Postman) installable via the Self-Service Software Centre without a ticket. Anything outside that list requires a SkyIT Service Portal request."
+  },
+  {
+    "id": "it-099",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "My webcam or microphone isn't being detected in Teams calls. What should I check?",
+    "answer": "Check Teams' device settings to confirm the right camera/microphone is selected, and that no other app is using the device. Restarting the laptop resolves most detection issues; otherwise submit a ticket through the SkyIT Service Portal."
+  },
+  {
+    "id": "it-100",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Can I attach files or screenshots when raising a ticket?",
+    "answer": "Yes, the SkyIT Service Portal and SmartDesk AI's ticket flow both allow attachments. Adding a screenshot of the error significantly speeds up diagnosis by the support team."
+  },
+  {
+    "id": "hr-031",
+    "category": "HR Policies",
+    "topic": "Policy review cadence",
+    "question": "How often is the employee handbook reviewed and updated?",
+    "answer": "The employee handbook is reviewed annually by HR and Legal, and updated as needed to reflect changes in law or company policy. Material changes are communicated to all employees by email."
+  },
+  {
+    "id": "hr-032",
+    "category": "HR Policies",
+    "topic": "Policy review cadence",
+    "question": "Will I be notified if there are major changes to HR policy?",
+    "answer": "Yes, any significant policy change is announced company-wide via email and posted on the HR intranet page, with an effective date and a summary of what changed."
+  },
+  {
+    "id": "hr-033",
+    "category": "HR Policies",
+    "topic": "Anti-bribery and anti-corruption policy",
+    "question": "Who do I contact with questions about the anti-bribery and anti-corruption policy?",
+    "answer": "Direct any questions about the Anti-Bribery and Anti-Corruption Policy to the Compliance team at compliance@skynettech.example. They also handle reports of suspected violations confidentially."
+  },
+  {
+    "id": "hr-034",
+    "category": "HR Policies",
+    "topic": "Grievance redressal process",
+    "question": "What is the company's process for raising a workplace grievance?",
+    "answer": "Submit a written grievance to your HR Business Partner or via hr-confidential@skynettech.example. HR acknowledges receipt within 2 business days and completes an initial review within 10 business days, keeping you informed throughout."
+  },
+  {
+    "id": "hr-035",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "Who sits on the internal committee that handles harassment complaints?",
+    "answer": "The Internal Committee (IC) includes a senior woman employee as presiding officer, two employee representatives, and one external member with relevant expertise, as required by law. Contact details are posted on the HR intranet page."
+  },
+  {
+    "id": "hr-036",
+    "category": "HR Policies",
+    "topic": "Social media policy",
+    "question": "Does Sky Net Tech Solutions have a social media policy?",
+    "answer": "Yes. Employees may identify as working at Sky Net Tech Solutions on personal social media but must not share confidential company information, speak on the company's behalf without authorisation, or post content that could damage the company's reputation."
+  },
+  {
+    "id": "hr-037",
+    "category": "HR Policies",
+    "topic": "Data privacy and confidentiality policy",
+    "question": "What confidentiality obligations do I have regarding company data?",
+    "answer": "All employees sign a confidentiality agreement at onboarding covering company, customer, and employee data. Confidential information must not be shared externally or used after you leave the company, and violations may result in disciplinary or legal action."
+  },
+  {
+    "id": "hr-038",
+    "category": "HR Policies",
+    "topic": "Business travel policy",
+    "question": "How do I book travel for a business trip?",
+    "answer": "Submit a travel request through the SkyTravel portal at least 5 business days before departure, including dates, destination, and purpose. Once your manager approves it, the designated travel desk books flights and hotels within company travel guidelines."
+  },
+  {
+    "id": "hr-039",
+    "category": "HR Policies",
+    "topic": "Health insurance",
+    "question": "What does the group health insurance plan cover?",
+    "answer": "The group health insurance plan covers the employee, spouse, and up to two children, with a sum insured of INR 5,00,000 per family per year, including hospitalisation, pre/post-hospitalisation expenses, and an annual health check-up."
+  },
+  {
+    "id": "hr-040",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How long is maternity leave, and how do I apply for it?",
+    "answer": "Maternity leave is 26 weeks, inclusive of time taken before and after delivery. Submit your application to HR along with a doctor's certificate at least 8 weeks before your expected due date."
+  },
+  {
+    "id": "hr-041",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How long is paternity leave, and when can I take it?",
+    "answer": "Paternity leave is 2 weeks and can be taken any time within 3 months of the child's birth or adoption, in one continuous block or split into two halves with manager agreement."
+  },
+  {
+    "id": "hr-042",
+    "category": "HR Policies",
+    "topic": "Resignation and notice period",
+    "question": "What is the notice period if I want to resign?",
+    "answer": "The standard notice period is 60 days for full-time employees, or 90 days at the Director level and above. Notice period may be reduced with mutual agreement between you, your manager, and HR."
+  },
+  {
+    "id": "hr-043",
+    "category": "HR Policies",
+    "topic": "Internal transfer policy",
+    "question": "Can I apply for an internal transfer to a different team or department?",
+    "answer": "Yes, after completing 12 months in your current role you can apply for internal job postings through the SkyCareers portal. Your current manager is informed once you reach the final interview stage."
+  },
+  {
+    "id": "hr-044",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "Does the company have a diversity and inclusion policy?",
+    "answer": "Yes. Sky Net Tech Solutions is committed to equal opportunity employment regardless of gender, religion, caste, disability, or sexual orientation, with specific hiring and pay-equity goals reviewed annually by the D&I council."
+  },
+  {
+    "id": "hr-045",
+    "category": "HR Policies",
+    "topic": "Training and certification reimbursement",
+    "question": "Does the company reimburse for external certifications or courses?",
+    "answer": "Yes, up to INR 50,000 per year for job-relevant certifications or courses, subject to manager approval before enrolment. Reimbursement requires proof of completion and is processed through the same portal as other expense claims."
+  },
+  {
+    "id": "hr-046",
+    "category": "HR Policies",
+    "topic": "Flexible working hours",
+    "question": "Does Sky Net Tech Solutions offer flexible working hours?",
+    "answer": "Yes, core hours are 11 AM-4 PM; employees can choose their start time between 7:30 AM and 10 AM as long as they complete 8 hours and attend core-hour meetings. This is separate from the WFH policy and applies regardless of work location."
+  },
+  {
+    "id": "hr-047",
+    "category": "HR Policies",
+    "topic": "Background verification process",
+    "question": "What does the background verification process for new hires involve?",
+    "answer": "Background verification covers education, employment history, and criminal record checks, conducted by a third-party agency after you accept the offer. It is typically completed within 2-3 weeks and does not delay your start date unless a discrepancy is found."
+  },
+  {
+    "id": "hr-048",
+    "category": "HR Policies",
+    "topic": "Provident fund contribution",
+    "question": "Does the company contribute to my Provident Fund?",
+    "answer": "Yes, both you and the company contribute 12% of your basic salary to the Employee Provident Fund each month, as per statutory requirements. Contributions and balance can be viewed through the EPFO portal using your UAN."
+  },
+  {
+    "id": "hr-049",
+    "category": "HR Policies",
+    "topic": "Gratuity policy",
+    "question": "Am I eligible for gratuity, and when is it paid?",
+    "answer": "Gratuity is payable to employees who complete 5 or more years of continuous service, calculated per the Payment of Gratuity Act, and disbursed as part of your full and final settlement after you leave."
+  },
+  {
+    "id": "hr-050",
+    "category": "HR Policies",
+    "topic": "Stock option exercise process",
+    "question": "How do I exercise my vested stock options?",
+    "answer": "Submit an exercise request through the SkyEquity portal once options have vested, choosing the number of options and payment method for the exercise price. Finance processes exercises in quarterly windows, communicated in advance."
+  },
+  {
+    "id": "hr-051",
+    "category": "HR Policies",
+    "topic": "Salary advance policy",
+    "question": "Can I take a salary advance or loan from the company?",
+    "answer": "Employees with 1+ years of service can request a salary advance of up to one month's salary through HR for genuine emergencies, repayable over up to 6 months via payroll deduction. No-interest policy applies to the first such advance per employee."
+  },
+  {
+    "id": "hr-052",
+    "category": "HR Policies",
+    "topic": "Employee wellness program",
+    "question": "Does the company offer any mental health support?",
+    "answer": "Yes, all employees and immediate family have access to a confidential Employee Assistance Program offering counselling sessions, available by phone or video at any time through the number listed on the HR intranet page."
+  },
+  {
+    "id": "hr-053",
+    "category": "HR Policies",
+    "topic": "Leave encashment policy",
+    "question": "Can unused earned leave be encashed?",
+    "answer": "Yes, earned leave beyond 15 days accumulated can be encashed once a year in March, at your current basic daily salary rate, up to a maximum of 30 days per encashment."
+  },
+  {
+    "id": "hr-054",
+    "category": "HR Policies",
+    "topic": "Sabbatical leave policy",
+    "question": "Does the company offer sabbatical leave?",
+    "answer": "Employees with 3+ years of tenure may apply for unpaid sabbatical leave of up to 3 months for personal development, study, or caregiving, subject to manager and HR approval and role backfill planning."
+  },
+  {
+    "id": "hr-055",
+    "category": "HR Policies",
+    "topic": "Conflict of interest disclosure",
+    "question": "What should I do if I have a conflict of interest, like a family member at a vendor company?",
+    "answer": "Disclose it proactively to your manager and HR using the Conflict of Interest Disclosure form on the HR intranet page. Most disclosed conflicts are manageable with simple safeguards like recusal from related decisions."
+  },
+  {
+    "id": "hr-056",
+    "category": "HR Policies",
+    "topic": "Whistleblower policy",
+    "question": "How do I report misconduct anonymously without fear of retaliation?",
+    "answer": "Use the anonymous Ethics Hotline at 1-800-555-0177 or the online whistleblower form linked from the HR intranet page. The Whistleblower Policy prohibits retaliation against anyone who reports in good faith."
+  },
+  {
+    "id": "hr-057",
+    "category": "HR Policies",
+    "topic": "Exit interview process",
+    "question": "Will I have an exit interview when I leave the company?",
+    "answer": "Yes, HR schedules an exit interview during your last week to gather feedback on your experience. Participation is voluntary, and responses are kept confidential and reported only in aggregate."
+  },
+  {
+    "id": "hr-058",
+    "category": "HR Policies",
+    "topic": "Full and final settlement",
+    "question": "How long after I resign will I receive my final settlement?",
+    "answer": "Full and final settlement, including pending salary, leave encashment, and any reimbursements, is processed within 45 days of your last working day, subject to completing the asset-return and clearance process."
+  },
+  {
+    "id": "hr-059",
+    "category": "HR Policies",
+    "topic": "Shift allowance policy",
+    "question": "Is there a shift allowance for employees working night shifts?",
+    "answer": "Yes, employees assigned to night shifts (10 PM-6 AM) receive a 20% shift allowance on basic salary for each night-shift month, paid automatically based on the shift roster."
+  },
+  {
+    "id": "hr-060",
+    "category": "HR Policies",
+    "topic": "Company holiday calendar",
+    "question": "Where can I find the list of company holidays for the year?",
+    "answer": "The annual holiday calendar is published on the HR intranet page every January and includes national holidays plus 2 floater holidays employees can use on dates of their choice."
+  },
+  {
+    "id": "it-101",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get access to Slack for my team?",
+    "answer": "Slack access is provisioned automatically when you join a team channel; ask your manager to add you via the admin console, or submit a request through the SkyIT Service Portal if the channel is private."
+  },
+  {
+    "id": "it-102",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I request a Zoom licence for external client calls?",
+    "answer": "Submit a request through the SkyIT Service Portal naming your role and the need for external meetings. Licensed Zoom accounts are issued to client-facing roles; everyone else uses Microsoft Teams for internal calls."
+  },
+  {
+    "id": "it-103",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get a Confluence space for my project?",
+    "answer": "Project leads can create a new Confluence space directly from the Spaces menu; no ticket is required. Submit a request through the SkyIT Service Portal only if you need a space migrated from another tool."
+  },
+  {
+    "id": "it-104",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get admin rights on our team's Jira project?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the project and your role on it. Jira project admin rights require your manager's approval since they allow changing workflows for the whole team."
+  },
+  {
+    "id": "it-105",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I request a Figma seat for design work?",
+    "answer": "Submit a request through the SkyIT Service Portal. Figma seats are limited and allocated to design and product roles first; viewer-only access is free and granted immediately."
+  },
+  {
+    "id": "it-106",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get Adobe Creative Cloud installed?",
+    "answer": "Submit a software request through the SkyIT Service Portal with your manager's approval, since Adobe Creative Cloud is a paid licence. It is pre-approved for design, marketing, and content roles."
+  },
+  {
+    "id": "it-107",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I request access to our GitHub Enterprise organisation?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the repositories you need and your engineering manager as approver. Access is provisioned with the minimum role (read, write, or admin) your work requires."
+  },
+  {
+    "id": "it-108",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "Can I install Docker Desktop on my work laptop?",
+    "answer": "Yes, Docker Desktop is on the pre-approved list for engineering laptops and installs from the Self-Service Software Centre without a ticket."
+  },
+  {
+    "id": "it-109",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get a Power BI licence to build dashboards?",
+    "answer": "Submit a request through the SkyIT Service Portal with your manager's approval. Power BI Pro licences are assigned to roles that build or heavily consume dashboards; a free viewer licence is available to everyone else."
+  },
+  {
+    "id": "it-110",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get access to Postman for API testing?",
+    "answer": "Postman's free tier is available to all engineering laptops via the Self-Service Software Centre. Team workspace access requires an invite from your team's existing workspace admin."
+  },
+  {
+    "id": "it-111",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "Why can't I see a Teams channel my project lead mentioned?",
+    "answer": "Private channels are visible only to invited members. Ask your project lead to add you directly from the channel's member list; this does not require an IT ticket."
+  },
+  {
+    "id": "it-112",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I request a dedicated Trello or Asana board for a non-engineering project?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the tool and project. Lightweight project boards outside Jira are approved case-by-case to avoid tool sprawl."
+  },
+  {
+    "id": "it-113",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "Can I use my personal Slack or Gmail account to communicate with the team?",
+    "answer": "No, all work communication must go through company-provisioned Microsoft 365 email and Teams/Slack accounts, to keep company data within approved, audited systems."
+  },
+  {
+    "id": "it-114",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I archive an old Confluence space or Jira project we no longer use?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the space or project. Archiving preserves the content as read-only and removes it from active search results."
+  },
+  {
+    "id": "it-115",
+    "category": "IT Support",
+    "topic": "Collaboration software",
+    "question": "How do I get a GitHub repository transferred to the company organisation?",
+    "answer": "Submit a request through the SkyIT Service Portal with the repository link and your manager's approval. Personal or external repositories containing company code must be transferred before active use."
+  },
+  {
+    "id": "it-116",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "I received a suspicious email asking for my password. What should I do?",
+    "answer": "Do not click any links or reply. Use the 'Report Phishing' button in Outlook, which forwards it directly to the Security team, and delete the email afterward."
+  },
+  {
+    "id": "it-117",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "My laptop shows a ransomware warning. What should I do immediately?",
+    "answer": "Disconnect the laptop from Wi-Fi and any docking station immediately and do not restart it. Call the IT Helpdesk at ext. 4100, which is staffed 24/7 for security incidents."
+  },
+  {
+    "id": "it-118",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Does the company provide a password manager?",
+    "answer": "Yes, all employees have a licensed 1Password account provisioned automatically at onboarding; install it from the Self-Service Software Centre and sign in with your SkyID credentials."
+  },
+  {
+    "id": "it-119",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "My VPN certificate shows as expired. How do I renew it?",
+    "answer": "VPN certificates auto-renew when your laptop is connected to the office network or VPN at least once before expiry. If renewal fails, submit a ticket through the SkyIT Service Portal and a technician will re-issue it remotely."
+  },
+  {
+    "id": "it-120",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Do I need to encrypt files before saving them to a USB drive?",
+    "answer": "Removable USB storage is blocked by default on company laptops; use the approved OneDrive or SharePoint sharing links instead. If there is a specific business need for removable media, contact IT at ext. 4100 for an exception."
+  },
+  {
+    "id": "it-121",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Is security awareness training mandatory, and how often?",
+    "answer": "Yes, all employees complete a security awareness training module annually through the Learning Portal, with a reminder email sent 30 days before the deadline."
+  },
+  {
+    "id": "it-122",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "What happens if I fail a simulated phishing test?",
+    "answer": "You'll see a short educational page explaining what to look for next time; there is no penalty for a single failure. Repeated failures trigger a mandatory refresher training session with your manager copied."
+  },
+  {
+    "id": "it-123",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "How do I report that I may have clicked a phishing link?",
+    "answer": "Contact the IT Helpdesk at ext. 4100 immediately, even if you're not sure. Change your SkyID password right away and let IT check your account for suspicious activity."
+  },
+  {
+    "id": "it-124",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "Can I disable the screen lock timeout on my laptop?",
+    "answer": "No, the 5-minute screen lock is a company-wide security policy and cannot be disabled, including for shared or presentation laptops."
+  },
+  {
+    "id": "it-125",
+    "category": "IT Support",
+    "topic": "Security",
+    "question": "How do I report a security vulnerability I found in an internal tool?",
+    "answer": "Email security@skynettech.example with details and steps to reproduce. The Security team acknowledges valid reports within 2 business days and keeps you updated on remediation."
+  },
+  {
+    "id": "it-126",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I set up an email alias for my account?",
+    "answer": "Submit a request through the SkyIT Service Portal stating the alias needed and the reason (e.g. a name change). Aliases are added to your existing mailbox within 1 business day."
+  },
+  {
+    "id": "it-127",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I create or join a distribution list?",
+    "answer": "Existing distribution list owners can add you directly from Outlook's group settings. To create a new list, submit a request through the SkyIT Service Portal naming its purpose and owner."
+  },
+  {
+    "id": "it-128",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I set up an out-of-office auto-reply?",
+    "answer": "In Outlook, go to File > Automatic Replies, set your dates, and write your message. This can be scheduled in advance of planned leave."
+  },
+  {
+    "id": "it-129",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "Can I set up email forwarding to a personal address?",
+    "answer": "No, forwarding company email to personal, non-company addresses is blocked by policy to prevent data leakage. Use the Outlook or Teams mobile app instead to check email on personal devices."
+  },
+  {
+    "id": "it-130",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I update my email signature to the company template?",
+    "answer": "Download the current signature template from the HR intranet page's Brand Resources section and paste it into Outlook's Signature settings. Contact IT at ext. 4100 if the template doesn't render correctly."
+  },
+  {
+    "id": "it-131",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I share my calendar with a colleague?",
+    "answer": "In Outlook, right-click your calendar, select Sharing Permissions, and add the colleague with the access level you want (free/busy only or full details)."
+  },
+  {
+    "id": "it-132",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "Can I recover an email I accidentally deleted?",
+    "answer": "Check your Deleted Items folder first; items there are kept for 30 days before permanent deletion. If it's already gone from there, submit a ticket through the SkyIT Service Portal within 14 days for a possible recovery."
+  },
+  {
+    "id": "it-133",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I rename my display name in Outlook and Teams?",
+    "answer": "Submit a request through the SkyIT Service Portal with your correct display name. This usually reflects a legal name change and is updated across all Microsoft 365 apps within 1 business day."
+  },
+  {
+    "id": "it-134",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "What happens to my email account when I go on extended leave?",
+    "answer": "Your mailbox stays active during leave; set an out-of-office reply before you leave. For leave longer than 3 months, HR may ask IT to place the account in a reduced-activity state, which does not delete any email."
+  },
+  {
+    "id": "it-135",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I recover a deleted file from OneDrive?",
+    "answer": "Open OneDrive in a browser and check the Recycle Bin, which retains deleted files for 30 days. If it's not there, submit a ticket through the SkyIT Service Portal, as files are also covered by centralised backup for a further period."
+  },
+  {
+    "id": "it-136",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Can I request a static IP address for a lab machine?",
+    "answer": "Submit a request through the SkyIT Service Portal with the machine's purpose and location. Static IPs are reserved for lab or server equipment, not everyday laptops, and require Network team approval."
+  },
+  {
+    "id": "it-137",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "My team needs a separate network segment for testing. How do we request a VLAN?",
+    "answer": "Submit a request through the SkyIT Service Portal describing the testing need and expected traffic. Network Engineering reviews VLAN requests and typically provisions them within a week."
+  },
+  {
+    "id": "it-138",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "An internal website isn't resolving for me. Could it be a DNS issue?",
+    "answer": "Try flushing your local DNS cache first (ipconfig /flushdns on Windows) and confirm you're connected to the VPN if the site is internal-only. If it still fails, submit a ticket through the SkyIT Service Portal."
+  },
+  {
+    "id": "it-139",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Do I need to configure a proxy for software updates to work?",
+    "answer": "No, company laptops are pre-configured to reach update servers directly through the VPN or office network; you shouldn't need to set a proxy manually. If updates are failing, submit a ticket through the SkyIT Service Portal."
+  },
+  {
+    "id": "it-140",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Is there a bandwidth limit on the guest Wi-Fi network?",
+    "answer": "Yes, guest Wi-Fi is capped at 10 Mbps per device to protect bandwidth for employee traffic. Employees needing higher bandwidth should connect to the SkyNet-Employee network instead."
+  },
+  {
+    "id": "it-141",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Can I be logged into the VPN on more than one device at once?",
+    "answer": "Yes, up to 2 devices per employee can hold an active VPN session simultaneously; a third connection attempt will be rejected until one of the first two disconnects."
+  },
+  {
+    "id": "it-142",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "How do I check if a specific port needs to be opened for an application I'm building?",
+    "answer": "Submit a request through the SkyIT Service Portal with the port number, protocol, and business justification. Network Security reviews all port-opening requests before applying them."
+  },
+  {
+    "id": "it-143",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Does the VPN work the same way on all floors of the Bengaluru office?",
+    "answer": "Yes, VPN access depends only on your internet connection, not your physical location in the building; it works identically on every floor and from outside the office."
+  },
+  {
+    "id": "it-144",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "Our conference room's Wi-Fi seems weaker than the open floor seating. Can this be fixed?",
+    "answer": "Submit a ticket through the SkyIT Service Portal naming the room. Network Engineering can run a signal survey and add or reposition an access point if coverage is genuinely weak."
+  },
+  {
+    "id": "it-145",
+    "category": "IT Support",
+    "topic": "Network",
+    "question": "How is network traffic monitored, and is my browsing tracked?",
+    "answer": "Network traffic is monitored at the aggregate and security level (e.g. for malware or data exfiltration), not for individual browsing history. Details are covered in the Data Privacy and Confidentiality Policy."
+  },
+  {
+    "id": "it-146",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Can I request a docking station for my desk?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal. Docking stations are standard issue for all desk-based roles and are typically delivered within 2 business days."
+  },
+  {
+    "id": "it-147",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I request a webcam for my laptop if the built-in one is poor quality?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal describing the issue. An external webcam is issued for roles that frequently present on video calls."
+  },
+  {
+    "id": "it-148",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Can I get a noise-cancelling headset for calls in an open office?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal. Noise-cancelling headsets are approved by default for roles on frequent client or support calls, and case-by-case for others."
+  },
+  {
+    "id": "it-149",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I request ergonomic equipment like a standing desk or footrest?",
+    "answer": "Submit a request through the SkyIT Service Portal or Facilities intranet form, depending on the item. Ergonomic assessments by Facilities can recommend specific equipment if you're experiencing discomfort."
+  },
+  {
+    "id": "it-150",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "I'm travelling internationally for work. Can I get a loaner laptop or travel adapter?",
+    "answer": "Submit a request through the SkyIT Service Portal at least 5 business days before travel. IT can issue a lightweight loaner laptop and a universal power adapter for the trip."
+  },
+  {
+    "id": "it-151",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Does IT provide accessibility equipment like screen readers or adaptive keyboards?",
+    "answer": "Yes, contact IT at ext. 4100 or your HR Business Partner to discuss your needs; accessibility equipment and software are provided at no cost and reviewed case-by-case with the employee."
+  },
+  {
+    "id": "it-152",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I request a larger laptop screen or an external monitor arm?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal. A monitor arm is approved for ergonomic reasons with a Facilities assessment; an external monitor follows the standard equipment request process."
+  },
+  {
+    "id": "it-153",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "My laptop charger is damaged. How do I get a replacement?",
+    "answer": "Submit a hardware request through the SkyIT Service Portal; a replacement charger is issued from IT stock the same day for urgent cases."
+  },
+  {
+    "id": "it-154",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Can I take my work laptop home permanently, or only when working remotely?",
+    "answer": "Yes, you can take your laptop home permanently; it is yours to use both in the office and remotely under the WFH guidelines, and there is no need to leave it at your desk overnight unless your role requires it for security reasons."
+  },
+  {
+    "id": "it-155",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How do I request a second laptop for testing different operating systems?",
+    "answer": "Submit a request through the SkyIT Service Portal with the business justification and your manager's approval, since a second device is an exception to standard one-laptop-per-employee issuance."
+  },
+  {
+    "id": "it-156",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get access to our AWS console for a project?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the AWS account, the IAM role needed, and your engineering manager as approver. Access follows least-privilege and is reviewed quarterly."
+  },
+  {
+    "id": "it-157",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I request access to the Azure DevOps project for my team?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the project and the role (contributor, reader, or admin) you need, with your manager's approval."
+  },
+  {
+    "id": "it-158",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get added to a CI/CD pipeline's deployment permissions?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the pipeline and the environment (dev, staging, production) you need to deploy to. Production deployment access requires additional Security sign-off."
+  },
+  {
+    "id": "it-159",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get access to the secrets vault for an application I'm building?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the application and the specific secrets needed. Access is scoped narrowly and logged for audit purposes."
+  },
+  {
+    "id": "it-160",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get edit access to the internal engineering wiki?",
+    "answer": "Most internal wiki pages are editable by any logged-in employee by default. If a specific space is restricted, request access from the space owner listed at the top of the page."
+  },
+  {
+    "id": "it-161",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I request a new database instance for a project?",
+    "answer": "Submit a request through the SkyIT Service Portal describing the project, expected data volume, and environment. The platform team provisions standard instances within 2 business days."
+  },
+  {
+    "id": "it-162",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "Can contractors get the same system access as full-time employees?",
+    "answer": "Contractors receive scoped access tied to their contract's end date, requested by their engagement manager through the SkyIT Service Portal; access expires automatically unless renewed."
+  },
+  {
+    "id": "it-163",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I rotate an API key or secret I believe may have been exposed?",
+    "answer": "Contact the IT Helpdesk at ext. 4100 immediately to have it revoked and reissued; do not wait for a scheduled rotation if exposure is suspected."
+  },
+  {
+    "id": "it-164",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I get read-only access to production logs for debugging?",
+    "answer": "Submit a request through the SkyIT Service Portal naming the service and the debugging need. Read-only log access is typically granted faster than write or admin access."
+  },
+  {
+    "id": "it-165",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How long does access provisioning typically take after approval?",
+    "answer": "Standard access requests are provisioned within 1-2 business days after manager approval; production or security-sensitive systems can take longer due to additional review."
+  },
+  {
+    "id": "it-166",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "How long are deleted emails retained before they're gone for good?",
+    "answer": "Deleted emails sit in Deleted Items for 30 days, then move to a Recoverable Items folder for a further 14 days, after which they are permanently purged."
+  },
+  {
+    "id": "it-167",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "Is the database behind our internal tools backed up, and how often?",
+    "answer": "Yes, production databases are backed up nightly with point-in-time recovery available for the last 7 days. Contact IT at ext. 4100 for a specific restore request."
+  },
+  {
+    "id": "it-168",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "If I accidentally overwrite a SharePoint document, can I get an older version back?",
+    "answer": "Yes, SharePoint keeps version history automatically; open the file, go to Version History, and restore the version you need without any IT ticket."
+  },
+  {
+    "id": "it-169",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "Does the company back up my laptop's local hard drive automatically?",
+    "answer": "No, only files saved to OneDrive or SharePoint are backed up centrally. Save working files there rather than only to your laptop's local disk."
+  },
+  {
+    "id": "it-170",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "How do I request a one-time backup before a risky software change?",
+    "answer": "Submit a ticket through the SkyIT Service Portal describing the change and the system involved; IT can take an ad hoc snapshot before significant changes on request."
+  },
+  {
+    "id": "it-171",
+    "category": "IT Support",
+    "topic": "Data backup and cloud storage",
+    "question": "What's the process to restore a whole Teams channel's files if deleted?",
+    "answer": "Submit a ticket through the SkyIT Service Portal with the channel name and approximate deletion date; Microsoft 365's retention policies allow recovery within 93 days of deletion."
+  },
+  {
+    "id": "it-172",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "How do I get access to the company's virtual desktop (VDI) environment?",
+    "answer": "Submit a request through the SkyIT Service Portal stating the business need. VDI access is typically granted to roles needing a secure, locked-down desktop for compliance reasons."
+  },
+  {
+    "id": "it-173",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "Can I print from a virtual desktop session to my home printer?",
+    "answer": "Yes, if your home printer is set up with printer redirection enabled in the remote desktop client's local resource settings before connecting."
+  },
+  {
+    "id": "it-174",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "Can I use two monitors when connected to a virtual desktop?",
+    "answer": "Yes, enable multi-monitor support in the remote desktop client's display settings before connecting; both monitors will then be used inside the session."
+  },
+  {
+    "id": "it-175",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "My virtual desktop session is very slow. What should I check?",
+    "answer": "Check your local internet speed first, since VDI performance depends heavily on your connection. If your connection is fine, submit a ticket through the SkyIT Service Portal with the time the slowness occurred."
+  },
+  {
+    "id": "it-176",
+    "category": "IT Support",
+    "topic": "Remote desktop",
+    "question": "Can I copy files between my laptop and a virtual desktop session?",
+    "answer": "Clipboard and local drive redirection are enabled by default for most VDI profiles, letting you copy-paste or drag files in. Some compliance-restricted environments disable this; check with IT at ext. 4100 if it's missing."
+  },
+  {
+    "id": "it-177",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "Can I set double-sided printing as the default on floor printers?",
+    "answer": "Floor printers are already configured to default to double-sided printing to reduce paper use; you can override this per job in the print dialog if you need single-sided output."
+  },
+  {
+    "id": "it-178",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "Is there a limit on color printing, and how do I request more?",
+    "answer": "Each employee has a monthly colour printing quota; black-and-white printing is unlimited. Submit a request through the SkyIT Service Portal if your role genuinely needs a higher colour quota."
+  },
+  {
+    "id": "it-179",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "Can I print to the office printer from my phone?",
+    "answer": "Yes, install the SkyPrint mobile app and sign in with your SkyID credentials to send print jobs from your phone to any floor printer."
+  },
+  {
+    "id": "it-180",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "How do I print securely so documents aren't left sitting in the output tray?",
+    "answer": "Use Secure Print from the print dialog; the job queues until you badge in at the printer, so sensitive documents are never left unattended in the tray."
+  },
+  {
+    "id": "it-181",
+    "category": "IT Support",
+    "topic": "Printing",
+    "question": "Can I get a dedicated printer for my team's floor instead of sharing the main one?",
+    "answer": "Submit a request through the SkyIT Service Portal with your team size and print volume; dedicated printers are provisioned for teams whose volume justifies the added equipment."
+  },
+  {
+    "id": "it-182",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "How does IT keep track of which laptop is assigned to me?",
+    "answer": "Every laptop is asset-tagged and linked to your employee ID in the IT asset register at issuance. You can see your assigned assets under 'My Assets' in the SkyIT Service Portal."
+  },
+  {
+    "id": "it-183",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "What happens to old laptops when they're retired?",
+    "answer": "Retired laptops are wiped to data-destruction standards and then recycled or donated through the company's certified e-waste partner; no retired device is resold with company data intact."
+  },
+  {
+    "id": "it-184",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "How does IT handle software licence compliance audits?",
+    "answer": "IT runs periodic audits of installed software against purchased licences. If unlicensed software is found on your laptop, you'll be contacted to either justify, replace, or remove it before any disciplinary step."
+  },
+  {
+    "id": "it-185",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "I was asked to confirm I still need an app that was flagged in an audit. What if I don't respond?",
+    "answer": "Unused or unconfirmed licensed software is uninstalled automatically after a 2-week grace period to free up the licence; you can always request it back later if needed."
+  },
+  {
+    "id": "it-186",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Do I need to return loaner equipment, like a travel laptop, after my trip?",
+    "answer": "Yes, loaner equipment is logged as temporarily assigned and must be returned to the IT desk within 5 business days of your return, or it converts into a permanent (ticketed) assignment."
+  },
+  {
+    "id": "it-187",
+    "category": "IT Support",
+    "topic": "Account access",
+    "question": "How do I check what IT assets and access I currently have, for example before an audit?",
+    "answer": "Log into the SkyIT Service Portal and open 'My Assets' and 'My Access' to see a full list of hardware and systems currently assigned to you."
+  },
+  {
+    "id": "it-188",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Is there after-hours IT support for critical outages?",
+    "answer": "Yes, the IT Helpdesk at ext. 4100 is staffed 24/7 for Critical-priority issues such as outages or security incidents; non-critical requests are handled during business hours."
+  },
+  {
+    "id": "it-189",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Who do I escalate to if my ticket hasn't been addressed within the expected SLA?",
+    "answer": "Reply on the ticket asking for an escalation, or email it-escalations@skynettech.example with the ticket number; escalated tickets are reviewed by the IT shift lead within 2 hours."
+  },
+  {
+    "id": "it-190",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Can I call someone directly instead of raising a ticket for an urgent issue?",
+    "answer": "Yes, for anything blocking your work right now, call the IT Helpdesk at ext. 4100 directly; a ticket is still logged automatically from the call for tracking."
+  },
+  {
+    "id": "it-191",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "How do I provide feedback on the support I received for a resolved ticket?",
+    "answer": "Each resolved ticket in the SkyIT Service Portal includes a short satisfaction survey; your feedback goes directly to the support team's lead and is reviewed weekly."
+  },
+  {
+    "id": "it-192",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Can I reopen a ticket that was closed but the issue has come back?",
+    "answer": "Yes, open the ticket in the SkyIT Service Portal and select 'Reopen' within 7 days of closure to keep the same history instead of starting a new ticket."
+  },
+  {
+    "id": "it-193",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Is there a different process for reporting an issue affecting the whole office versus just me?",
+    "answer": "No separate process is needed, but mention in the ticket description that others are affected; IT prioritises multi-person impact issues higher within the same priority level."
+  },
+  {
+    "id": "it-194",
+    "category": "IT Support",
+    "topic": "Hardware",
+    "question": "Can I choose between a Windows and a Mac laptop as a new hire?",
+    "answer": "Engineering and design roles can choose between Windows and Mac at offer stage; other roles are issued the standard Windows laptop. Submit any change request through the SkyIT Service Portal before your start date."
+  },
+  {
+    "id": "it-195",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Will my laptop already have the software I need on my first day?",
+    "answer": "Yes, laptops are pre-imaged with a role-based software bundle (e.g. developer tools for engineering, Office apps for everyone) before they're shipped to you."
+  },
+  {
+    "id": "it-196",
+    "category": "IT Support",
+    "topic": "Support tickets",
+    "question": "Is there an IT orientation session for new hires?",
+    "answer": "Yes, a 30-minute IT orientation covering SkyID, the SkyIT Service Portal, and MFA setup is included in your day-one schedule, run by the IT Helpdesk team."
+  },
+  {
+    "id": "it-197",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Which browsers are officially supported for internal web apps?",
+    "answer": "Microsoft Edge and Google Chrome are the officially supported and tested browsers for all internal web applications; other browsers may work but are not guaranteed."
+  },
+  {
+    "id": "it-198",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Can I install browser extensions on my work laptop?",
+    "answer": "A curated list of approved extensions (password manager, ad blocker, grammar checker) is available via the Self-Service Software Centre. Other extensions require a request through the SkyIT Service Portal for security review."
+  },
+  {
+    "id": "it-199",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Why do I see a certificate warning on some internal sites?",
+    "answer": "This usually means your laptop's root certificate needs an update, which is pushed automatically most weeks. If the warning persists after a restart, submit a ticket through the SkyIT Service Portal."
+  },
+  {
+    "id": "it-200",
+    "category": "IT Support",
+    "topic": "Software installation requests",
+    "question": "Can I reset my browser's settings myself if it's misbehaving?",
+    "answer": "Yes, resetting browser settings to default is safe and doesn't require a ticket; your bookmarks sync back automatically if you're signed in with your company Microsoft 365 account."
+  },
+  {
+    "id": "hr-061",
+    "category": "HR Policies",
+    "topic": "Salary structure",
+    "question": "How often does the annual salary increment cycle run?",
+    "answer": "The annual increment cycle runs every April, based on the prior calendar year's performance rating, and is reflected in your May payslip."
+  },
+  {
+    "id": "hr-062",
+    "category": "HR Policies",
+    "topic": "Salary structure",
+    "question": "When is the annual bonus paid out?",
+    "answer": "The annual performance bonus, where applicable, is paid out in June along with that month's salary, after the performance review cycle concludes."
+  },
+  {
+    "id": "hr-063",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "What is Form 16 and when will I receive it?",
+    "answer": "Form 16 is your annual tax-deduction certificate from the company; it is issued by June each year for the previous financial year and is downloadable from the payroll portal."
+  },
+  {
+    "id": "hr-064",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "Can I switch between the old and new income tax regimes?",
+    "answer": "Yes, you can choose your preferred tax regime during the annual tax declaration window in April; the choice applies for that financial year and can be changed again the following year."
+  },
+  {
+    "id": "hr-065",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "What reimbursement categories are available besides travel, like internet or mobile?",
+    "answer": "Eligible employees can claim monthly internet and mobile reimbursement up to the limit specified in their compensation structure, submitted through the same reimbursement portal as other expenses."
+  },
+  {
+    "id": "hr-066",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "Do I get meal coupons or a meal allowance?",
+    "answer": "Yes, a monthly meal allowance is included as a flexible benefit component in your salary structure and is tax-exempt up to the government-prescribed limit."
+  },
+  {
+    "id": "hr-067",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "What is LTA (Leave Travel Allowance) and how do I claim it?",
+    "answer": "LTA is a tax-exempt component for travel expenses incurred during leave, claimable twice in a 4-year block with supporting travel tickets, submitted through the payroll portal."
+  },
+  {
+    "id": "hr-068",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "Does the company offer NPS (National Pension Scheme) contributions?",
+    "answer": "Yes, employees can opt into an NPS contribution as part of their flexible benefits structure, with an additional tax benefit under Section 80CCD(1B)."
+  },
+  {
+    "id": "hr-069",
+    "category": "HR Policies",
+    "topic": "Salary structure",
+    "question": "What components make up my gross salary breakdown?",
+    "answer": "Gross salary typically includes basic pay, HRA, special allowance, and flexible benefits like meal and internet allowances; the exact breakdown is visible on your payslip and in the payroll portal."
+  },
+  {
+    "id": "hr-070",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "Is there a tax exemption on the meal allowance component?",
+    "answer": "Yes, the meal allowance is tax-exempt up to the government-prescribed limit per month when claimed through the designated meal card or voucher system."
+  },
+  {
+    "id": "hr-071",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "What are the eligibility criteria for the annual performance bonus, separate from the amount?",
+    "answer": "Eligibility requires completing at least 6 months of service in the financial year and a 'Meets Expectations' rating or above; the exact amount depends on role, rating, and company performance."
+  },
+  {
+    "id": "hr-072",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What is the carry-forward cap for casual leave specifically?",
+    "answer": "Casual leave does not carry forward and must be used within the calendar year it is credited; unused casual leave lapses on December 31."
+  },
+  {
+    "id": "hr-073",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Is there bereavement leave, and how many days are granted?",
+    "answer": "Yes, up to 5 days of paid bereavement leave is granted for the death of an immediate family member, applied for through HR with no advance notice required."
+  },
+  {
+    "id": "hr-074",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Is there a special leave category for my own wedding?",
+    "answer": "Yes, employees are granted 5 days of paid marriage leave, usable within a window around the wedding date, applied for through HR at least 2 weeks in advance where possible."
+  },
+  {
+    "id": "hr-075",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What is the approval workflow when I apply for leave?",
+    "answer": "Leave requests submitted through the HR portal route automatically to your direct manager for approval; you'll get a notification once it's approved or if more information is needed."
+  },
+  {
+    "id": "hr-076",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "How do I check my current leave balance?",
+    "answer": "Log into the HR portal and open 'My Leave' to see your current balance by leave type, updated in real time as requests are approved."
+  },
+  {
+    "id": "hr-077",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "What's the difference between a public holiday and a restricted holiday?",
+    "answer": "Public holidays are fixed, company-wide non-working days; restricted holidays let you choose 2 extra days per year from a list of regional and festival dates that suit you personally."
+  },
+  {
+    "id": "hr-078",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can I take leave in half-day units for leave types other than casual leave?",
+    "answer": "Yes, earned leave can also be taken in half-day units with manager approval; sick leave is only available in full-day units due to its emergency nature."
+  },
+  {
+    "id": "hr-079",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can I take leave during my notice period?",
+    "answer": "Yes, but it requires your manager's approval and is subject to ensuring a proper handover; leave beyond your available balance during notice period is generally not encashed."
+  },
+  {
+    "id": "hr-080",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Are leave rules different for part-time or fixed-term contract employees?",
+    "answer": "Yes, part-time and fixed-term employees accrue leave on a pro-rated basis tied to their contracted hours or tenure, as specified in their individual offer letter."
+  },
+  {
+    "id": "hr-081",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can I apply for leave retroactively if I was sick and unable to log in?",
+    "answer": "Yes, submit the leave request through the HR portal as soon as you're back, noting the actual dates; retroactive sick leave beyond 2 days may require a doctor's note."
+  },
+  {
+    "id": "hr-082",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Does a public holiday that falls on a weekend get compensated with another day off?",
+    "answer": "No, the company does not add a compensatory day for a public holiday falling on a weekend, except where mandated by local labour law for specific holidays."
+  },
+  {
+    "id": "hr-083",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "What does being placed on a Performance Improvement Plan (PIP) mean?",
+    "answer": "A PIP is a structured 60-90 day plan with specific goals set with your manager and HR to address a performance gap, with regular check-ins; it is a support mechanism, not an automatic precursor to termination."
+  },
+  {
+    "id": "hr-084",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "How often do promotion cycles run?",
+    "answer": "Promotion cycles run twice a year, aligned with the April and October review cycles; your manager nominates you based on sustained performance and role readiness."
+  },
+  {
+    "id": "hr-085",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "What is 360-degree feedback and who takes part in it?",
+    "answer": "360-degree feedback gathers input from your manager, peers, and (for people managers) direct reports, used as one input into your annual review alongside your self-assessment."
+  },
+  {
+    "id": "hr-086",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "How are goals or OKRs set each cycle?",
+    "answer": "You and your manager set 3-5 OKRs at the start of each half-year cycle, aligned to team and company priorities, tracked informally in 1:1s and formally at the mid-year and annual review."
+  },
+  {
+    "id": "hr-087",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "Is there a formal check-in between the two annual review cycles?",
+    "answer": "Yes, a lighter mid-year check-in happens in September, focused on progress against goals and any course correction, without a formal rating."
+  },
+  {
+    "id": "hr-088",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "What do the different performance rating levels mean?",
+    "answer": "Ratings range from 'Needs Improvement' to 'Exceptional', with 'Meets Expectations' as the typical rating for solid, on-track performance; each level's criteria are detailed in the Performance Playbook on the HR intranet page."
+  },
+  {
+    "id": "hr-089",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "Can I dispute a performance rating I disagree with?",
+    "answer": "Yes, raise it with your manager first, and if unresolved, escalate to your HR Business Partner within 2 weeks of the rating being communicated for a formal review."
+  },
+  {
+    "id": "hr-090",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "Does a 'Needs Improvement' rating automatically trigger a PIP?",
+    "answer": "Not automatically; your manager and HR review the specific circumstances first. A PIP is one possible next step, alongside coaching or a role adjustment, depending on the situation."
+  },
+  {
+    "id": "hr-091",
+    "category": "HR Policies",
+    "topic": "Onboarding - Pre-boarding",
+    "question": "What documents do I need to submit before my joining date?",
+    "answer": "You'll need government ID proof, educational certificates, previous employment relieving letter, and bank account details, uploaded through the pre-boarding portal link sent with your offer letter."
+  },
+  {
+    "id": "hr-092",
+    "category": "HR Policies",
+    "topic": "Onboarding - Pre-boarding",
+    "question": "I have a question about something in my offer letter. Who do I contact?",
+    "answer": "Email your assigned recruiter or talent-acquisition contact listed at the bottom of your offer letter; they can clarify terms or loop in HR for anything compensation-related."
+  },
+  {
+    "id": "hr-093",
+    "category": "HR Policies",
+    "topic": "Onboarding - Joining bonus",
+    "question": "How and when is a joining bonus paid, if offered?",
+    "answer": "A joining bonus, where applicable, is paid with your first full salary cycle, subject to a payback clause if you leave within the period specified in your offer letter (typically 12 months)."
+  },
+  {
+    "id": "hr-094",
+    "category": "HR Policies",
+    "topic": "Onboarding - Background verification",
+    "question": "What happens if my background verification isn't complete by my start date?",
+    "answer": "You can still join on the scheduled date; background verification can complete in parallel for most roles, though access to certain sensitive systems may be delayed until it clears."
+  },
+  {
+    "id": "hr-095",
+    "category": "HR Policies",
+    "topic": "Onboarding - IT equipment allocation",
+    "question": "Is my laptop set up and ready before I even arrive on day one?",
+    "answer": "Yes, IT images and ships your laptop ahead of your start date so it's ready to use from your first login; see the Day-one checklist topic for what to do if it hasn't arrived."
+  },
+  {
+    "id": "hr-096",
+    "category": "HR Policies",
+    "topic": "Onboarding - Day-one checklist",
+    "question": "Do I need to bring my own documents again on day one if I already uploaded them?",
+    "answer": "No, documents uploaded during pre-boarding don't need to be brought again; bring only original ID for a quick physical verification at reception if requested."
+  },
+  {
+    "id": "hr-097",
+    "category": "HR Policies",
+    "topic": "Onboarding - Buddy programme",
+    "question": "How is my onboarding buddy chosen?",
+    "answer": "Your manager assigns a buddy from your immediate team, usually someone who joined within the last 1-2 years and can relate to the new-hire experience."
+  },
+  {
+    "id": "hr-098",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "What happens at the end of my probation period?",
+    "answer": "Your manager completes a probation review around your 90th day; most employees are confirmed as permanent at this point, with feedback shared either way."
+  },
+  {
+    "id": "hr-099",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Does the company have an alcohol and drug policy?",
+    "answer": "Yes, being under the influence of alcohol or drugs during work hours or at work events (beyond moderate, responsible consumption at sanctioned social events) is prohibited and covered in the Code of Conduct."
+  },
+  {
+    "id": "hr-100",
+    "category": "HR Policies",
+    "topic": "Workplace safety",
+    "question": "What should I do during a fire alarm or safety drill?",
+    "answer": "Stop work immediately, leave belongings behind, and proceed to the nearest marked exit and assembly point, following floor wardens' instructions; drills are announced periodically to keep everyone familiar with the process."
+  },
+  {
+    "id": "hr-101",
+    "category": "HR Policies",
+    "topic": "Visitor policy",
+    "question": "What is the process for bringing a visitor into the office?",
+    "answer": "Register your visitor in advance through the Visitor Management System with their name and purpose; they'll receive a visitor badge at reception and must be escorted by you at all times in work areas."
+  },
+  {
+    "id": "hr-102",
+    "category": "HR Policies",
+    "topic": "Workplace policies",
+    "question": "Is smoking allowed anywhere on the office premises?",
+    "answer": "Smoking is only permitted in the designated outdoor smoking area near the building's east entrance; it is not allowed anywhere else on the premises, including balconies and stairwells."
+  },
+  {
+    "id": "hr-103",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "Is POSH (anti-harassment) training mandatory, and how often?",
+    "answer": "Yes, all employees complete POSH training during onboarding and then annually through the Learning Portal, as required by law."
+  },
+  {
+    "id": "hr-104",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "What's the process if I witness, but am not personally involved in, a Code of Conduct violation?",
+    "answer": "You're encouraged to report it through the Ethics Hotline at 1-800-555-0177 or to HR directly; bystander reports are taken seriously and handled with the same confidentiality as direct complaints."
+  },
+  {
+    "id": "hr-105",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "Does the company have employee resource groups (ERGs)?",
+    "answer": "Yes, there are active ERGs for women in tech, LGBTQ+ employees and allies, and parents/caregivers; details and how to join are posted on the HR intranet page."
+  },
+  {
+    "id": "hr-106",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "Is there a program to support women returning to work after a career break?",
+    "answer": "Yes, the 'Return and Restart' program offers a structured ramp-up, mentorship, and flexible scheduling for the first 3 months for employees returning after a career break."
+  },
+  {
+    "id": "hr-107",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "What workplace accommodations are available for employees with disabilities?",
+    "answer": "Accommodations are assessed individually with HR and Facilities, covering physical access, assistive technology, and flexible arrangements; contact your HR Business Partner to start the conversation confidentially."
+  },
+  {
+    "id": "hr-108",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "Does the company have a specific policy supporting LGBTQ+ employees?",
+    "answer": "Yes, the company's policies explicitly prohibit discrimination based on sexual orientation or gender identity, extend same-sex partner benefits where legally possible, and support employees through transition if relevant."
+  },
+  {
+    "id": "hr-109",
+    "category": "HR Policies",
+    "topic": "Mentorship program",
+    "question": "Is there a mentorship program separate from the onboarding buddy?",
+    "answer": "Yes, the career mentorship program pairs employees with a senior mentor outside their reporting line for career guidance; sign-up opens twice a year and is announced on the HR intranet page."
+  },
+  {
+    "id": "hr-110",
+    "category": "HR Policies",
+    "topic": "Learning and development",
+    "question": "How do I access the company's learning portal?",
+    "answer": "The Learning Portal is accessible via SSO with your SkyID credentials at learn.skynettech.example, offering both self-paced courses and instructor-led sessions."
+  },
+  {
+    "id": "hr-111",
+    "category": "HR Policies",
+    "topic": "Learning and development",
+    "question": "Does the company sponsor attendance at external conferences?",
+    "answer": "Yes, with manager approval and budget availability, the company sponsors one relevant external conference per employee per year, covering registration and reasonable travel."
+  },
+  {
+    "id": "hr-112",
+    "category": "HR Policies",
+    "topic": "Learning and development",
+    "question": "Is there a regular internal training calendar I can check?",
+    "answer": "Yes, the Learning Portal publishes a monthly calendar of internal workshops and guest sessions; you can register directly for any session that interests you."
+  },
+  {
+    "id": "hr-113",
+    "category": "HR Policies",
+    "topic": "Employee recognition",
+    "question": "Is there a program to recognise good work outside the formal review cycle?",
+    "answer": "Yes, the 'Spot Award' program lets any employee nominate a colleague for a small monetary award and public shout-out, approved by the nominee's manager."
+  },
+  {
+    "id": "hr-114",
+    "category": "HR Policies",
+    "topic": "Employee recognition",
+    "question": "Does the company acknowledge work anniversaries?",
+    "answer": "Yes, work anniversaries are recognised with an email from your manager and a small milestone gift at 1, 3, 5, and every 5 years after that."
+  },
+  {
+    "id": "hr-115",
+    "category": "HR Policies",
+    "topic": "Employee engagement",
+    "question": "Does the company organise an annual day or team outing?",
+    "answer": "Yes, teams typically organise an outing once or twice a year with a Facilities-approved budget, and the company hosts a larger annual day event for all offices."
+  },
+  {
+    "id": "hr-116",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I update my personal details like address or marital status in the HR system?",
+    "answer": "Log into the HRMS portal and go to 'My Profile' to update most personal details directly; changes to bank account or statutory IDs may require a supporting document upload."
+  },
+  {
+    "id": "hr-117",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I download my payslip?",
+    "answer": "Log into the payroll portal with your SkyID credentials and go to 'Payslips' to view or download any month going back to your joining date."
+  },
+  {
+    "id": "hr-118",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I request an experience or employment verification letter?",
+    "answer": "Submit a request through the HRMS portal's 'Letters' section; standard experience letters are generated within 3 business days and sent to your registered email."
+  },
+  {
+    "id": "hr-119",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I update my PAN or Aadhaar details on file?",
+    "answer": "Submit the updated document through the HRMS portal's 'Statutory Documents' section; HR verifies and updates payroll records within 5 business days."
+  },
+  {
+    "id": "hr-120",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I change the bank account my salary is credited to?",
+    "answer": "Submit a bank account update request through the HRMS portal with a cancelled cheque or bank statement as proof; changes made before the 20th of the month apply from that month's payroll."
+  },
+  {
+    "id": "hr-121",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I update my emergency contact details?",
+    "answer": "Log into the HRMS portal and update it directly under 'My Profile' > 'Emergency Contact'; no approval is needed since this is self-service information."
+  },
+  {
+    "id": "hr-122",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "Where do I access the tax declaration portal for the new financial year?",
+    "answer": "The tax declaration window opens every April on the payroll portal under 'Tax Declarations', where you submit investment proofs and choose your tax regime for the year."
+  },
+  {
+    "id": "hr-123",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "Can I see my full employment history and letters in one place?",
+    "answer": "Yes, the HRMS portal's 'My Documents' section keeps your offer letter, appraisal letters, and any HR-issued letters in one place for self-service access at any time."
+  },
+  {
+    "id": "hr-124",
+    "category": "HR Policies",
+    "topic": "Anti-harassment policy",
+    "question": "Do I need to re-acknowledge the Code of Conduct every year?",
+    "answer": "Yes, all employees re-acknowledge the Code of Conduct annually through the Learning Portal as part of the mandatory compliance refresh."
+  },
+  {
+    "id": "hr-125",
+    "category": "HR Policies",
+    "topic": "Data privacy and confidentiality policy",
+    "question": "Is data protection/privacy training mandatory?",
+    "answer": "Yes, an annual data protection training module is mandatory for all employees, covering handling of customer and employee personal data."
+  },
+  {
+    "id": "hr-126",
+    "category": "HR Policies",
+    "topic": "Conflict of interest disclosure",
+    "question": "Do I need to redo my conflict-of-interest disclosure every year even if nothing has changed?",
+    "answer": "Yes, an annual disclosure confirmation is required even with no changes, to keep records current; it takes less than a minute if your situation is unchanged."
+  },
+  {
+    "id": "hr-127",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Does my employment contract include a non-compete or non-solicit clause?",
+    "answer": "Non-solicit clauses regarding clients and employees are standard in most contracts; specific non-compete terms vary by role and seniority, so check your individual offer letter or ask HR to clarify yours."
+  },
+  {
+    "id": "hr-128",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Is hot-desking used in the office, or do I have an assigned desk?",
+    "answer": "Most floors use hot-desking with app-based desk booking; a small number of fixed desks exist for roles needing specific equipment, assigned by Facilities."
+  },
+  {
+    "id": "hr-129",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Can I work temporarily from a different city for personal reasons?",
+    "answer": "Yes, with manager approval, you can work remotely from another city within the country for up to 4 weeks per year without a formal location change."
+  },
+  {
+    "id": "hr-130",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Is working from another country allowed, even temporarily?",
+    "answer": "International remote work requires a separate approval from HR and Legal due to tax and compliance implications, and is only permitted for pre-approved short durations."
+  },
+  {
+    "id": "hr-131",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Do I need to inform anyone if I'm working from a co-working space instead of home?",
+    "answer": "No formal notification is required as long as you remain reachable during work hours and have a secure internet connection; this falls within standard WFH guidelines."
+  },
+  {
+    "id": "hr-132",
+    "category": "HR Policies",
+    "topic": "WFH guidelines",
+    "question": "Does the company provide a stipend for setting up a home office?",
+    "answer": "Yes, a one-time home-office setup allowance is provided to new hires in remote-eligible roles, covering basic items like a chair or desk, claimed through the reimbursement portal."
+  },
+  {
+    "id": "hr-133",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Is adoption leave available, and how long is it?",
+    "answer": "Yes, adoptive parents are eligible for 12 weeks of paid adoption leave for a child under one year old, applied for through HR with the adoption order as supporting documentation."
+  },
+  {
+    "id": "hr-134",
+    "category": "HR Policies",
+    "topic": "Employee wellness program",
+    "question": "Does the office have childcare or crèche support?",
+    "answer": "The Bengaluru office partners with a nearby daycare centre offering discounted enrolment for employees' children; details are available from HR on request."
+  },
+  {
+    "id": "hr-135",
+    "category": "HR Policies",
+    "topic": "Employee wellness program",
+    "question": "Is there any support for employees caring for elderly parents?",
+    "answer": "Yes, elder care is included within the Employee Assistance Program's counselling and resource-referral services, and flexible working hours can be discussed with your manager for caregiving needs."
+  },
+  {
+    "id": "hr-136",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Can maternity leave be extended beyond 26 weeks if needed?",
+    "answer": "Any extension beyond the statutory 26 weeks would be unpaid leave, approved case-by-case with your manager and HR, and does not affect your right to return to your role."
+  },
+  {
+    "id": "hr-137",
+    "category": "HR Policies",
+    "topic": "Resignation and notice period",
+    "question": "Can I buy out my remaining notice period instead of working it?",
+    "answer": "Yes, with your manager's agreement, you can pay the equivalent of your unserved notice period in lieu, calculated on your current basic salary, as part of exit formalities."
+  },
+  {
+    "id": "hr-138",
+    "category": "HR Policies",
+    "topic": "Alumni policy",
+    "question": "Can I be rehired if I left the company on good terms?",
+    "answer": "Yes, Sky Net Tech Solutions has an alumni-rehire policy; former employees who left in good standing are eligible to reapply and are fast-tracked through initial screening."
+  },
+  {
+    "id": "hr-139",
+    "category": "HR Policies",
+    "topic": "Full and final settlement",
+    "question": "When will I receive my relieving letter after my last day?",
+    "answer": "Your relieving letter is issued on your last working day once all exit formalities (asset return, knowledge transfer sign-off) are complete."
+  },
+  {
+    "id": "hr-140",
+    "category": "HR Policies",
+    "topic": "Full and final settlement",
+    "question": "How do I request a service certificate after leaving the company?",
+    "answer": "Email hr-alumni@skynettech.example with your employee ID and dates of employment; service certificates are issued within 5 business days."
+  },
+  {
+    "id": "hr-141",
+    "category": "HR Policies",
+    "topic": "HR support",
+    "question": "How do I raise a general HR question if it's not covered by SmartDesk AI?",
+    "answer": "You can ask SmartDesk AI first for common questions, or email your HR Business Partner directly for anything specific to your situation."
+  },
+  {
+    "id": "hr-142",
+    "category": "HR Policies",
+    "topic": "HR support",
+    "question": "Does HR have walk-in office hours, or is everything by appointment?",
+    "answer": "HR holds walk-in hours every Tuesday and Thursday, 2-4 PM, at the HR desk on the 3rd floor; anything requiring more time can be scheduled separately."
+  },
+  {
+    "id": "hr-143",
+    "category": "HR Policies",
+    "topic": "HR support",
+    "question": "What's the best way to reach HR for something urgent?",
+    "answer": "Call the HR helpdesk at ext. 4200 for anything urgent; non-urgent queries are best sent via hr-confidential@skynettech.example or through your HR Business Partner."
+  },
+  {
+    "id": "hr-144",
+    "category": "HR Policies",
+    "topic": "HR systems",
+    "question": "How do I update my nominee details for PF or insurance?",
+    "answer": "Log into the HRMS portal and update nominee details under 'Statutory Documents'; changes take effect from the next payroll cycle once verified by HR."
+  },
+  {
+    "id": "hr-145",
+    "category": "HR Policies",
+    "topic": "Health insurance",
+    "question": "Can I add my newborn or newly married spouse to my health insurance mid-year?",
+    "answer": "Yes, mid-year additions are allowed within 30 days of the qualifying event (birth or marriage); submit the request with supporting documents through the HRMS portal's benefits section."
+  },
+  {
+    "id": "hr-146",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "What should I do if my salary is delayed or appears incorrect?",
+    "answer": "Email payroll@skynettech.example with your employee ID and a description of the discrepancy; payroll investigates and responds within 2 business days, with corrections applied in the next cycle or as an off-cycle payment if urgent."
+  },
+  {
+    "id": "hr-147",
+    "category": "HR Policies",
+    "topic": "Leave policy",
+    "question": "Do interns and trainees get the same leave entitlement as full-time employees?",
+    "answer": "No, interns and trainees are typically entitled to a reduced leave allowance (commonly 1 day per month) as specified in their internship agreement, rather than the full-time leave policy."
+  },
+  {
+    "id": "hr-148",
+    "category": "HR Policies",
+    "topic": "Workplace policies",
+    "question": "Is there a policy for employees who work primarily from a client's office?",
+    "answer": "Yes, client-site employees follow the client's on-site working hours and facility rules, while still following Sky Net Tech's Code of Conduct and reporting to their Sky Net Tech manager for all HR matters."
+  },
+  {
+    "id": "hr-149",
+    "category": "HR Policies",
+    "topic": "Diversity and inclusion policy",
+    "question": "Is unconscious bias training required for people managers?",
+    "answer": "Yes, all people managers complete unconscious bias training as part of manager onboarding and again annually, focused on fair hiring and performance-review practices."
+  },
+  {
+    "id": "hr-150",
+    "category": "HR Policies",
+    "topic": "Code of conduct",
+    "question": "Can I accept gifts from a vendor or client?",
+    "answer": "Gifts of nominal value (under INR 2,000) tied to normal business courtesy are generally acceptable; anything above that, or cash equivalents, must be declined or disclosed to your manager and Compliance."
+  },
+  {
+    "id": "hr-151",
+    "category": "HR Policies",
+    "topic": "HR support",
+    "question": "Does the company run an employee satisfaction survey, and how often?",
+    "answer": "Yes, an anonymous employee satisfaction (eNPS) survey runs twice a year; results are shared with leadership and action plans are communicated back to teams within a month."
+  },
+  {
+    "id": "hr-152",
+    "category": "HR Policies",
+    "topic": "Performance review cycle",
+    "question": "What happens if my manager and I miss the deadline to set goals for the cycle?",
+    "answer": "Late goal-setting doesn't disqualify you from the review; set them with your manager as soon as possible and note the late start, since the mid-cycle and annual review still proceed on schedule."
+  },
+  {
+    "id": "hr-153",
+    "category": "HR Policies",
+    "topic": "Onboarding - Probation period",
+    "question": "Can my probation period be extended beyond 90 days?",
+    "answer": "Yes, in cases where more time is needed to assess fit, your manager and HR can extend probation by up to 60 days, with clear feedback on what's being evaluated during the extension."
+  },
+  {
+    "id": "hr-154",
+    "category": "HR Policies",
+    "topic": "Resignation and notice period",
+    "question": "What is garden leave, and does the company use it?",
+    "answer": "Garden leave means you're relieved of duties but remain on payroll for part of your notice period; it's used selectively for sensitive roles at the company's discretion, not as a standard option you can request."
+  },
+  {
+    "id": "hr-155",
+    "category": "HR Policies",
+    "topic": "Payroll",
+    "question": "Why is my downloaded payslip PDF password-protected?",
+    "answer": "Payslip PDFs are encrypted for privacy; the password is your employee ID followed by your date of birth in DDMMYYYY format, as noted on the download page."
+  },
+  {
+    "id": "it-201",
+    "category": "IT Support",
+    "topic": "Adobe Photoshop license (individual)",
+    "question": "How do I get a personal license for Adobe Photoshop on my work laptop?",
+    "answer": "Submit a software request via the IT Service Portal under 'Design Tools > Adobe Creative Cloud (Individual)'. Personal single-seat Photoshop licenses are approved only for employees in Design, Marketing, or Product roles and take 2-3 business days. You will receive an activation email once approved."
+  },
+  {
+    "id": "it-202",
+    "category": "IT Support",
+    "topic": "Adobe Photoshop license (team)",
+    "question": "How do I get a shared team license for Adobe Photoshop for my whole design team?",
+    "answer": "Submit a software request via the IT Service Portal under 'Design Tools > Adobe Creative Cloud (Team)'. Shared team licenses are provisioned per department, require sign-off from your Design Lead and a cost-center code, and take 5-7 business days since they are billed to the department budget rather than IT's individual-license pool."
+  },
+  {
+    "id": "it-203",
+    "category": "IT Support",
+    "topic": "VPN access while travelling internationally",
+    "question": "How do I set up VPN access to connect to internal systems while travelling internationally?",
+    "answer": "Install the GlobalProtect VPN client from the Software Center, then sign in with your SkyID credentials and MFA to connect to 'skynet-global-vpn'. International connections require you to notify the IT Security team in advance via the Travel IT Request form, since some countries' network restrictions need a different VPN gateway."
+  },
+  {
+    "id": "it-204",
+    "category": "IT Support",
+    "topic": "VPN access while working from home domestically",
+    "question": "How do I set up VPN access to connect to internal systems while working from home domestically?",
+    "answer": "Install the GlobalProtect VPN client from the Software Center, then sign in with your SkyID credentials and MFA to connect to 'skynet-domestic-vpn'. No advance notice is required for domestic remote work, and the connection is available 24/7."
+  },
+  {
+    "id": "hr-201",
+    "category": "HR Policies",
+    "topic": "Planned medical leave for scheduled surgery",
+    "question": "What is the process for taking planned medical leave for a scheduled surgery?",
+    "answer": "Submit a Planned Medical Leave request through the HR Portal at least 10 working days before the procedure, attaching your doctor's certificate with the expected recovery period. Your manager and HR Business Partner must both approve before the leave is confirmed, and your team lead should be briefed on coverage during your absence."
+  },
+  {
+    "id": "hr-202",
+    "category": "HR Policies",
+    "topic": "Sick leave for sudden illness",
+    "question": "What is the process for taking sick leave for a sudden illness like the flu?",
+    "answer": "Notify your manager by chat or email as early as possible on the day you are unwell; no advance request is needed. For absences beyond 2 consecutive days, upload a doctor's note to the HR Portal when you return. Sick leave does not require HR Business Partner approval."
+  },
+  {
+    "id": "hr-203",
+    "category": "HR Policies",
+    "topic": "Client entertainment expense reimbursement",
+    "question": "How do I get reimbursed for client entertainment expenses, like taking a client out for dinner?",
+    "answer": "Submit client entertainment expenses through the Expense Portal under 'Client Entertainment', attaching the itemized receipt, the client's company name, and the business purpose. These require your department head's approval regardless of amount, since they fall under the Sales & Marketing entertainment policy."
+  },
+  {
+    "id": "hr-204",
+    "category": "HR Policies",
+    "topic": "Team outing expense reimbursement",
+    "question": "How do I get reimbursed for a team outing, like a team dinner after a project launch?",
+    "answer": "Submit team outing expenses through the Expense Portal under 'Team Morale', attaching the itemized receipt. Team outings under Rs. 5,000 per head need only your manager's approval; above that threshold, your department head must also sign off."
+  },
+  {
+    "id": "it-205",
+    "category": "IT Support",
+    "topic": "Laptop charger replacement",
+    "question": "My laptop charger stopped working or is damaged, how do I get a replacement?",
+    "answer": "Submit a hardware request via the IT Service Portal under 'Laptop Accessories > Charger Replacement'. Bring your damaged charger to the IT desk for inspection; a replacement is issued same-day once the original is confirmed faulty."
+  },
+  {
+    "id": "it-206",
+    "category": "IT Support",
+    "topic": "Laptop battery health and fast drain",
+    "question": "My laptop battery drains very quickly even though the charger and power adapter are working fine, is this a battery health problem?",
+    "answer": "This is usually a battery health issue rather than a charger fault. Check Battery Health under Settings > Power; if health is below 80 percent, submit a hardware request for a battery replacement via the IT Service Portal under 'Laptop Accessories > Battery Replacement'."
+  }
+]
