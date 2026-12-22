@@ -55,6 +55,12 @@ _RATE_LIMIT_MAX_TURNS = 20
 # of accepting any syntactically valid email.
 _ALLOWED_EMAIL_DOMAIN = os.getenv("ALLOWED_EMAIL_DOMAIN", "").strip().lower()
 
+# Shown alongside every "what's your email?" prompt so someone testing the
+# agent has a ready-made example to type, rather than needing one of their
+# own -- especially once ALLOWED_EMAIL_DOMAIN is set and narrows what's
+# actually accepted.
+_EXAMPLE_EMAIL = f"tester@{_ALLOWED_EMAIL_DOMAIN or 'example.com'}"
+
 
 def _latest_user_text(state: SmartDeskState) -> str:
     """Return the text of the most recent human message in the state."""
@@ -313,7 +319,7 @@ def handle_question(state: SmartDeskState) -> dict:
                     content="I'm sorry, I don't have a confident answer for "
                     "that in our knowledge base, so I'll raise a support "
                     "ticket for you. Could you please share your email so I "
-                    "can link it to you?"
+                    f"can link it to you? (e.g. {_EXAMPLE_EMAIL})"
                 )
             ],
         }
@@ -505,7 +511,8 @@ def check_status(state: SmartDeskState) -> dict:
             "messages": [
                 AIMessage(
                     content="Sure, I'd be happy to check -- could you "
-                    "please share the email you used to raise the ticket?"
+                    "please share the email you used to raise the ticket? "
+                    f"(e.g. {_EXAMPLE_EMAIL})"
                 )
             ],
         }

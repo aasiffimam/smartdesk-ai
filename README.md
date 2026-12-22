@@ -250,7 +250,10 @@ Each browser tab gets its own independent conversation (its own
 Try asking it something from the knowledge base (e.g. "How do I reset my
 password?") to confirm the KB answer path works, and — if you filled in
 the `JIRA_*` values — something it won't know the answer to, to confirm
-it can draft and (with your approval) file a real Jira ticket.
+it can draft and (with your approval) file a real Jira ticket. When it
+asks for your email, any address works unless you've set
+`ALLOWED_EMAIL_DOMAIN` — either way, the prompt itself shows a valid
+example to use.
 
 ### 6. (Optional) Run the standalone Jira MCP server
 
@@ -843,7 +846,10 @@ threshold, re-ranking, and groundedness judge covered in
   domain. This is a cheap sanity check, not real verification — it
   doesn't confirm the person typing an address actually owns it — so it
   stays off by default; see Known limitations below for what real
-  verification would need.
+  verification would need. Every "what's your email?" prompt also shows
+  a matching example address (`tester@<that domain>`, or
+  `tester@example.com` if unset), so anyone testing the agent has a
+  ready-made value that will actually be accepted.
 
 ## Known limitations
 
