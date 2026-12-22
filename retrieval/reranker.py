@@ -36,6 +36,7 @@ from pydantic import BaseModel, Field
 
 from retrieval.hybrid_search import build_hybrid_retriever
 from shared.llm_config import MAX_RETRIES, REQUEST_TIMEOUT
+from shared.prompt_safety import UNTRUSTED_INPUT_NOTICE
 
 # ingestion.index_kb (imported transitively via hybrid_search) already
 # calls load_dotenv() at import time, so OPENAI_API_KEY is available here
@@ -75,7 +76,8 @@ _RERANK_PROMPT = ChatPromptTemplate.from_messages(
             "leave, expenses) while only one matches the exact scenario "
             "asked about (for example domestic vs international, or a "
             "charger fault vs a battery health issue). Pick the id of the "
-            "entry that matches the specific scenario, not just the topic.",
+            "entry that matches the specific scenario, not just the topic."
+            + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "Question: {question}\n\nCandidates:\n{candidates}"),
     ]

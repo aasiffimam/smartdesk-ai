@@ -16,6 +16,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from shared.llm_config import MAX_RETRIES, REQUEST_TIMEOUT
+from shared.prompt_safety import UNTRUSTED_INPUT_NOTICE
 
 # Load OPENAI_API_KEY (and any other secrets) from the local .env file.
 load_dotenv()
@@ -56,7 +57,7 @@ _CLASSIFIER_PROMPT = ChatPromptTemplate.from_messages(
             "(people topics such as leave, payroll, benefits, onboarding, "
             "or conduct). Always choose exactly one category, even if the "
             "question is ambiguous or not something you have information "
-            "about.",
+            "about." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{question}"),
     ]
@@ -92,7 +93,7 @@ _SCOPE_PROMPT = ChatPromptTemplate.from_messages(
             "cover, as long as it is genuinely an IT or HR matter. Mark it "
             "out of scope only if it is clearly unrelated to being an "
             "employee here, e.g. general knowledge, small talk, or an "
-            "unrelated request.",
+            "unrelated request." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{question}"),
     ]

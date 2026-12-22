@@ -1,16 +1,20 @@
 """Assembles the SmartDesk AI LangGraph agent.
 
-The graph has four entry paths per turn: a fresh message is classified as
-a new question or a status check; a reply to "what's your email?" is
-routed straight to collect_email and then resumes whichever action was
-waiting on it; a reply to "you already have a similar ticket open, create
-a new one anyway?" is routed straight to confirm_duplicate_override; and a
-reply to a drafted ticket's "shall I go ahead?" prompt is routed straight
-to confirm_ticket, which is the only place a ticket is actually filed in
-Jira -- handle_question only ever drafts and previews or asks about one.
+Every turn enters through input_guard, which rejects an over-long message
+or a thread sending turns too fast before anything else runs (see its
+docstring). Past that guard there are four paths per turn: a fresh
+message is classified as a new question or a status check; a reply to
+"what's your email?" is routed straight to collect_email and then resumes
+whichever action was waiting on it; a reply to "you already have a
+similar ticket open, create a new one anyway?" is routed straight to
+confirm_duplicate_override; and a reply to a drafted ticket's "shall I go
+ahead?" prompt is routed straight to confirm_ticket, which is the only
+place a ticket is actually filed in Jira -- handle_question only ever
+drafts and previews or asks about one.
 A SQLite-backed checkpointer keeps this state -- the employee's email, any
-pending question, an unconfirmed ticket draft -- alive across turns of the
-same thread_id, and across a process restart, not just in-process: the
+pending question, an unconfirmed ticket draft, input_guard's own recent-
+turn timestamps -- alive across turns of the same thread_id, and across a
+process restart, not just in-process: the
 state for a given thread_id is only ever lost if conversation_state.db
 itself is deleted. This is thread-level durability; agent.employee_memory
 is the separate, email-keyed store for recognising a *returning* employee
@@ -42,6 +46,7 @@ def build_graph():
     """
     graph = StateGraph(SmartDeskState)
 
+    graph.add_node("input_guard", nodes.input_guard)
     graph.add_node("classify_intent", nodes.classify_intent_node)
     graph.add_node("collect_email", nodes.collect_email)
     graph.add_node("handle_question", nodes.handle_question)
@@ -49,13 +54,18 @@ def build_graph():
     graph.add_node("confirm_duplicate_override", nodes.confirm_duplicate_override)
     graph.add_node("confirm_ticket", nodes.confirm_ticket)
 
-    # The entry point itself branches: a reply to an outstanding "what's
-    # your email?" prompt skips intent classification entirely, and so
-    # does a reply to "create a new ticket anyway?" or to a drafted
-    # ticket's "shall I go ahead?" prompt.
-    graph.set_conditional_entry_point(
-        nodes.route_from_entry,
+    # input_guard is an unconditional entry point: it always runs first.
+    # What runs after it is the actual branch: "end" when input_guard
+    # rejected this turn; otherwise a reply to an outstanding "what's your
+    # email?" prompt skips intent classification entirely, and so does a
+    # reply to "create a new ticket anyway?" or to a drafted ticket's
+    # "shall I go ahead?" prompt.
+    graph.set_entry_point("input_guard")
+    graph.add_conditional_edges(
+        "input_guard",
+        nodes.route_after_guard,
         {
+            "end": END,
             "classify_intent": "classify_intent",
             "collect_email": "collect_email",
             "confirm_duplicate_override": "confirm_duplicate_override",

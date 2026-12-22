@@ -14,6 +14,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from shared.llm_config import MAX_RETRIES, REQUEST_TIMEOUT
+from shared.prompt_safety import UNTRUSTED_INPUT_NOTICE
 
 # Load OPENAI_API_KEY from the local .env file.
 load_dotenv()
@@ -49,7 +50,7 @@ _ROUTER_PROMPT = ChatPromptTemplate.from_messages(
             "help-desk agent. Classify the employee's latest message as "
             "either NEW_QUESTION or STATUS_CHECK. Default to NEW_QUESTION "
             "unless the message is clearly asking about an existing "
-            "ticket's progress.",
+            "ticket's progress." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{message}"),
     ]

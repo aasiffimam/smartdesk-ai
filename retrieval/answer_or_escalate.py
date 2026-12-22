@@ -49,6 +49,7 @@ from pydantic import BaseModel, Field
 from retrieval import semantic_cache
 from retrieval.reranker import reranked_top1
 from shared.llm_config import MAX_RETRIES, REQUEST_TIMEOUT
+from shared.prompt_safety import UNTRUSTED_INPUT_NOTICE
 
 # Load OPENAI_API_KEY (and any other secrets) from the local .env file.
 load_dotenv()
@@ -109,7 +110,8 @@ _JUDGE_PROMPT = ChatPromptTemplate.from_messages(
             "enough: the answer must address what was actually asked. If "
             "the candidate answer covers a related but different scenario "
             "(for example a different device, policy, or scope than the "
-            "one asked about), mark it as not answering the question.",
+            "one asked about), mark it as not answering the question."
+            + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "Question: {question}\n\nCandidate answer: {answer}"),
     ]

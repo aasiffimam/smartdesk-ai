@@ -5,7 +5,9 @@ route_from_* function reads the state after a node has run and returns the
 name of the next node, which is how LangGraph's conditional edges work.
 """
 
+import os
 import re
+import time
 from typing import Optional
 
 from langchain_core.messages import AIMessage, HumanMessage
@@ -23,6 +25,7 @@ from ticketing.ticket_agent import (
     classify_confirmation_reply,
     classify_duplicate_override_reply,
     draft_ticket,
+    is_flagged,
     revise_ticket_draft,
 )
 
@@ -35,6 +38,22 @@ _AWAITING_EMAIL_FOR_TICKET = "awaiting_email_for_ticket"
 _AWAITING_EMAIL_FOR_STATUS = "awaiting_email_for_status"
 _AWAITING_TICKET_CONFIRMATION = "awaiting_ticket_confirmation"
 _AWAITING_DUPLICATE_OVERRIDE = "awaiting_duplicate_override"
+
+# Far longer than any genuine question, status check, or ticket-edit
+# instruction needs -- guards against one oversized paste inflating the
+# cost of every LLM call the turn would otherwise make.
+_MAX_INPUT_CHARS = 2000
+
+# Generous enough that no real conversation (even a multi-step ticket-edit
+# back-and-forth) ever hits it, but low enough to stop a scripted flood of
+# turns rather than a human typing.
+_RATE_LIMIT_WINDOW_SECONDS = 60
+_RATE_LIMIT_MAX_TURNS = 20
+
+# Optional, unset by default: a cheap sanity check, not real verification
+# (see _email_domain_allowed), so leaving it unset keeps today's behaviour
+# of accepting any syntactically valid email.
+_ALLOWED_EMAIL_DOMAIN = os.getenv("ALLOWED_EMAIL_DOMAIN", "").strip().lower()
 
 
 def _latest_user_text(state: SmartDeskState) -> str:
@@ -64,17 +83,84 @@ def _format_ticket_preview(draft: dict) -> str:
     )
 
 
-def route_from_entry(state: SmartDeskState) -> str:
-    """Pick the graph's starting node for this turn.
+def input_guard(state: SmartDeskState) -> dict:
+    """Reject an over-long message, or a thread sending turns too fast.
 
-    If a previous turn is still waiting on the employee's email, that
-    reply is handled by collect_email instead of being classified as a
-    brand-new question. Likewise, a reply to "you already have a similar
+    This is the graph's actual entry point (see agent.graph), ahead of
+    route_after_guard's branching -- so both checks run before any LLM or
+    Jira call, regardless of what the turn would otherwise do (a
+    brand-new question, a reply to a pending email/duplicate/ticket
+    prompt, anything). Both checks look only at this turn's own message
+    and this thread's own recent-turn timestamps; neither depends on, or
+    affects, any other thread.
+    """
+    latest = _latest_user_text(state)
+
+    if len(latest) > _MAX_INPUT_CHARS:
+        return {
+            "messages": [
+                AIMessage(
+                    content="That message is too long for me to process "
+                    f"(over {_MAX_INPUT_CHARS} characters) -- could you "
+                    "shorten it and send it again?"
+                )
+            ],
+            "guard_blocked": True,
+        }
+
+    now = time.time()
+    recent = [
+        t
+        for t in state.get("turn_timestamps") or []
+        if now - t < _RATE_LIMIT_WINDOW_SECONDS
+    ]
+    recent.append(now)
+    if len(recent) > _RATE_LIMIT_MAX_TURNS:
+        return {
+            "turn_timestamps": recent,
+            "guard_blocked": True,
+            "messages": [
+                AIMessage(
+                    content="You're sending messages faster than I can "
+                    "keep up with -- please wait a moment and try again."
+                )
+            ],
+        }
+
+    return {"turn_timestamps": recent, "guard_blocked": False}
+
+
+def _email_domain_allowed(email: str) -> bool:
+    """Check an email's domain against ALLOWED_EMAIL_DOMAIN, if configured.
+
+    This is a cheap sanity check, not real verification -- it only rules
+    out an email that obviously isn't a Sky Net Tech Solutions address; it
+    cannot confirm the person typing it actually owns that address (doing
+    that would need a magic-link or OTP flow, a meaningfully larger
+    change). Left unset, the default, every syntactically valid email is
+    accepted, same as before this check existed.
+    """
+    if not _ALLOWED_EMAIL_DOMAIN:
+        return True
+    return email.lower().endswith(f"@{_ALLOWED_EMAIL_DOMAIN}")
+
+
+def route_after_guard(state: SmartDeskState) -> str:
+    """Pick this turn's node once input_guard has cleared the message.
+
+    If input_guard rejected this turn (too long or too fast), the turn
+    ends immediately -- nothing else runs. Otherwise this is the same
+    branching the entry point used to do directly, before input_guard
+    existed: if a previous turn is still waiting on the employee's email,
+    that reply is handled by collect_email instead of being classified as
+    a brand-new question. Likewise, a reply to "you already have a similar
     ticket open, create a new one anyway?" is handled by
     confirm_duplicate_override, and a reply to a drafted ticket's "shall I
     go ahead?" prompt is handled by confirm_ticket -- neither is
     reclassified as a new question.
     """
+    if state.get("guard_blocked"):
+        return "end"
     pending = state.get("pending_action")
     if pending in (_AWAITING_EMAIL_FOR_TICKET, _AWAITING_EMAIL_FOR_STATUS):
         return "collect_email"
@@ -118,6 +204,16 @@ def collect_email(state: SmartDeskState) -> dict:
                 AIMessage(
                     content="Sorry, that doesn't look like a valid email "
                     "address -- could you please share it again?"
+                )
+            ]
+        }
+    if not _email_domain_allowed(email):
+        return {
+            "messages": [
+                AIMessage(
+                    content="That doesn't look like a Sky Net Tech "
+                    f"Solutions email address -- could you share your "
+                    f"@{_ALLOWED_EMAIL_DOMAIN} email instead?"
                 )
             ]
         }
@@ -223,6 +319,20 @@ def handle_question(state: SmartDeskState) -> dict:
         }
 
     draft = draft_ticket(question)
+    if is_flagged(draft):
+        return {
+            "messages": [
+                AIMessage(
+                    content=welcome_back_note
+                    + "I'm not able to raise a ticket for that -- could "
+                    "you rephrase your request without that content? If "
+                    "this is urgent, please contact IT or HR directly."
+                )
+            ],
+            "pending_action": None,
+            "pending_question": None,
+            "welcome_back_note": None,
+        }
     ticket_draft = {
         "summary": draft.summary,
         "description": draft.description,
@@ -328,6 +438,19 @@ def confirm_ticket(state: SmartDeskState) -> dict:
 
     if intent == ConfirmationIntent.EDIT:
         revised = revise_ticket_draft(draft, latest)
+        if is_flagged(revised):
+            return {
+                "messages": [
+                    AIMessage(
+                        content="I can't apply that change -- could you "
+                        "rephrase it without that content? Here's the "
+                        "ticket as it stood before:\n\n"
+                        + _format_ticket_preview(draft)
+                    )
+                ],
+                "pending_action": _AWAITING_TICKET_CONFIRMATION,
+                "ticket_draft": draft,
+            }
         revised_draft = {
             "summary": revised.summary,
             "description": revised.description,

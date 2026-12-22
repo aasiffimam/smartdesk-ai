@@ -39,6 +39,16 @@ class SmartDeskState(TypedDict):
             employee it just identified has a record in agent.employee_memory
             from a previous session. The node that resumes next (handle_question
             or check_status) prepends it to its reply and clears it.
+        turn_timestamps: Unix timestamps (seconds) of this thread's recent
+            turns, pruned to the rate-limit window on every turn by
+            agent.nodes.input_guard. Kept in state (rather than an
+            in-memory counter) so the limit is per-thread and survives a
+            process restart, consistent with everything else here being
+            checkpointed rather than held in a module-level variable.
+        guard_blocked: Set by input_guard for the current turn only, when
+            the message was rejected for being too long or too fast.
+            route_after_guard reads it to end the turn immediately,
+            skipping intent classification and every node after it.
     """
 
     messages: Annotated[list, add_messages]
@@ -47,3 +57,5 @@ class SmartDeskState(TypedDict):
     pending_question: Optional[str]
     ticket_draft: Optional[dict]
     welcome_back_note: Optional[str]
+    turn_timestamps: Optional[list[float]]
+    guard_blocked: Optional[bool]

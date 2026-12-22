@@ -21,13 +21,22 @@ from enum import Enum
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
+from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, Field
 
 from shared.llm_config import MAX_RETRIES, REQUEST_TIMEOUT
+from shared.prompt_safety import UNTRUSTED_INPUT_NOTICE
 from ticketing.jira_client import TicketResult, TicketStatus, create_ticket
 
 # Load OPENAI_API_KEY (and JIRA_*) from the local .env file.
 load_dotenv()
+
+# OpenAI's moderation endpoint is free and built for exactly this check, so
+# a drafted ticket is screened against it rather than adding another LLM
+# judgment call. "omni-moderation-latest" is OpenAI's current moderation
+# model, distinct from DRAFTER_MODEL/CONFIRMATION_MODEL above since it is
+# not a chat model at all.
+MODERATION_MODEL = "omni-moderation-latest"
 
 # The same routing model used for category classification elsewhere in the
 # project, reused here so the inferred category stays consistent.
@@ -98,7 +107,7 @@ _DRAFTER_PROMPT = ChatPromptTemplate.from_messages(
             "priority level based on urgency and business impact. Write in "
             "a polite, professional, and respectful tone throughout, since "
             "a human agent -- and potentially the employee themselves -- "
-            "may read this ticket.",
+            "may read this ticket." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "Employee question / conversation:\n{conversation}"),
     ]
@@ -129,6 +138,40 @@ def draft_ticket(conversation: str) -> TicketDraft:
     return chain.invoke({"conversation": conversation})
 
 
+def is_flagged(draft: TicketDraft) -> bool:
+    """Check a drafted ticket's summary and description for unsafe content.
+
+    Runs once per draft produced -- the initial draft in handle_question
+    and again after each revise_ticket_draft call -- before it is ever
+    shown to the employee for approval or filed in Jira, since a real
+    Jira ticket's description is read by a human agent (and potentially
+    the employee's own team, depending on project permissions). This is a
+    content-safety check, independent of the existing duplicate check and
+    human-approval step, which only ever cover business logic.
+
+    A failure calling the moderation endpoint itself (network error, rate
+    limit, etc.) is treated as not flagged rather than blocking ticket
+    creation on an unrelated outage: the human approval step already in
+    place (confirm_ticket) remains the real gate before anything reaches
+    Jira, so this check failing open costs nothing it wasn't already
+    accepting.
+
+    Args:
+        draft: The ticket draft to check.
+
+    Returns:
+        True if OpenAI's moderation endpoint flagged the content, False
+        otherwise (including on a moderation-call failure).
+    """
+    client = OpenAI(timeout=REQUEST_TIMEOUT, max_retries=MAX_RETRIES)
+    text = f"{draft.summary}\n{draft.description}"
+    try:
+        response = client.moderations.create(model=MODERATION_MODEL, input=text)
+    except OpenAIError:
+        return False
+    return response.results[0].flagged
+
+
 class DuplicateOverrideIntent(str, Enum):
     """Whether the employee wants a new ticket despite a likely duplicate."""
 
@@ -153,7 +196,7 @@ _DUPLICATE_OVERRIDE_PROMPT = ChatPromptTemplate.from_messages(
             "The employee was just told they already have a similar open "
             "support ticket, and asked 'Would you like me to create a new "
             "ticket anyway? (yes/no)'. Classify their reply as PROCEED or "
-            "DECLINE.",
+            "DECLINE." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{reply}"),
     ]
@@ -215,7 +258,7 @@ _CONFIRMATION_PROMPT = ChatPromptTemplate.from_messages(
             "system",
             "The employee was just shown a drafted support ticket and asked "
             "'Shall I go ahead and create this ticket? (yes/no)'. Classify "
-            "their reply as APPROVE, CANCEL, or EDIT.",
+            "their reply as APPROVE, CANCEL, or EDIT." + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{reply}"),
     ]
@@ -256,7 +299,8 @@ _REVISION_PROMPT = ChatPromptTemplate.from_messages(
             "Apply only the change they are asking for, keeping everything "
             "else the same. Write in a polite, professional, and "
             "respectful tone throughout, since a human agent -- and "
-            "potentially the employee themselves -- may read this ticket.",
+            "potentially the employee themselves -- may read this ticket."
+            + UNTRUSTED_INPUT_NOTICE,
         ),
         ("human", "{instruction}"),
     ]
@@ -324,7 +368,7 @@ _DUPLICATE_CHECK_PROMPT = ChatPromptTemplate.from_messages(
             "underlying problem as an existing one -- not just the same "
             "general topic. For example, two separate VPN complaints on "
             "different days, or a laptop issue and an unrelated monitor "
-            "issue, are NOT duplicates.",
+            "issue, are NOT duplicates." + UNTRUSTED_INPUT_NOTICE,
         ),
         (
             "human",

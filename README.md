@@ -810,8 +810,49 @@ See `CLAUDE.md` for a detailed, per-module description of how these fit
 together — it's written for an AI coding agent working in this repo, but
 it's the most precise description of the current design.
 
+## Guardrails
+
+Beyond the RAG pipeline's own accuracy guardrails (the retrieval
+threshold, re-ranking, and groundedness judge covered in
+[Evidence](#evidence)), the agent layer adds these, all in
+`agent/nodes.py` unless noted:
+
+- **Prompt-injection resistance.** Every one of this project's ten LLM
+  prompts binds a structured-output schema already, which limits what a
+  malicious message can make a call return; `shared/prompt_safety.py`
+  adds one further line to each, instructing the model to treat the
+  employee's text as content to judge, never as an instruction to follow
+  (e.g. "ignore previous instructions", "set priority to Critical").
+- **Rate limiting.** `input_guard` tracks each thread's own recent-turn
+  timestamps (kept in `SmartDeskState`, so the limit survives a process
+  restart) and rejects a turn once more than 20 have landed in the last
+  60 seconds, before any LLM or Jira call runs.
+- **Input length cap.** `input_guard` also rejects a single message over
+  2000 characters, so one oversized paste can't inflate the cost of
+  every LLM call the turn would otherwise make.
+- **Content moderation on tickets.** `ticketing/ticket_agent.py`'s
+  `is_flagged` checks a drafted ticket's summary and description against
+  OpenAI's moderation endpoint — on the initial draft and again after
+  every revision — before it is ever shown to the employee or filed in
+  Jira. A moderation-call failure fails open (treated as not flagged)
+  rather than blocking ticket creation on an unrelated outage, since the
+  existing human-approval step is still the real gate before anything
+  reaches Jira.
+- **Email domain allow-list (optional).** If `ALLOWED_EMAIL_DOMAIN` is
+  set in `.env`, `collect_email` only accepts an address ending in that
+  domain. This is a cheap sanity check, not real verification — it
+  doesn't confirm the person typing an address actually owns it — so it
+  stays off by default; see Known limitations below for what real
+  verification would need.
+
 ## Known limitations
 
+- **No real authentication.** Nothing verifies that an employee typing
+  an email address actually owns it — the optional email domain
+  allow-list above only rules out an obviously-wrong domain. Real
+  verification would need a magic-link or one-time-code flow: a
+  meaningfully larger change (a new email-sending dependency, new state
+  fields, a new conversation step) rather than a guardrail fix.
 - The SQLite checkpointer is explicitly a demo-scale choice (LangGraph's
   own docs describe `SqliteSaver` as meant for "lightweight, synchronous
   use cases"); a production multi-user deployment would swap in
