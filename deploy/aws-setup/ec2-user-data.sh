@@ -2,8 +2,9 @@
 set -e
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y docker.io awscli
+apt-get install -y docker.io
 systemctl enable --now docker
+snap install aws-cli --classic
 
 REGION=us-east-1
 ECR_URI=524626677709.dkr.ecr.us-east-1.amazonaws.com/smartdesk-ai
