@@ -1,0 +1,16 @@
+.venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+.deepeval/
+conversation_state.db
+conversation_state.db-shm
+conversation_state.db-wal
+employee_memory.db
+.env
+.claude/
+tests/
+deploy/
+DEMO_SCRIPT.md
