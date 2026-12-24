@@ -1,0 +1,21 @@
+{
+  "name": "smartdesk-ai-build",
+  "source": {
+    "type": "GITHUB",
+    "location": "https://github.com/aasiffimam/smartdesk-ai.git",
+    "buildspec": "buildspec.yml"
+  },
+  "sourceVersion": "main",
+  "artifacts": { "type": "NO_ARTIFACTS" },
+  "environment": {
+    "type": "LINUX_CONTAINER",
+    "image": "aws/codebuild/standard:7.0",
+    "computeType": "BUILD_GENERAL1_SMALL",
+    "privilegedMode": true,
+    "environmentVariables": [
+      { "name": "ECR_REPO_URI", "value": "524626677709.dkr.ecr.us-east-1.amazonaws.com/smartdesk-ai", "type": "PLAINTEXT" },
+      { "name": "OPENAI_API_KEY", "value": "/smartdesk-ai/OPENAI_API_KEY", "type": "PARAMETER_STORE" }
+    ]
+  },
+  "serviceRole": "arn:aws:iam::524626677709:role/smartdesk-ai-codebuild-role"
+}
