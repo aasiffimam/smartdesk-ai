@@ -1,0 +1,29 @@
+{
+  "ServiceName": "smartdesk-ai",
+  "SourceConfiguration": {
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "arn:aws:iam::524626677709:role/smartdesk-ai-apprunner-ecr-role"
+    },
+    "AutoDeploymentsEnabled": false,
+    "ImageRepository": {
+      "ImageIdentifier": "524626677709.dkr.ecr.us-east-1.amazonaws.com/smartdesk-ai:latest",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "8000",
+        "RuntimeEnvironmentSecrets": {
+          "OPENAI_API_KEY": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/OPENAI_API_KEY",
+          "JIRA_BASE_URL": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/JIRA_BASE_URL",
+          "JIRA_EMAIL": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/JIRA_EMAIL",
+          "JIRA_API_TOKEN": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/JIRA_API_TOKEN",
+          "JIRA_PROJECT_KEY": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/JIRA_PROJECT_KEY",
+          "JIRA_ISSUE_TYPE": "arn:aws:ssm:us-east-1:524626677709:parameter/smartdesk-ai/JIRA_ISSUE_TYPE"
+        }
+      }
+    }
+  },
+  "InstanceConfiguration": {
+    "Cpu": "1 vCPU",
+    "Memory": "2 GB",
+    "InstanceRoleArn": "arn:aws:iam::524626677709:role/smartdesk-ai-apprunner-instance-role"
+  }
+}
