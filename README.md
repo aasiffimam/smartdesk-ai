@@ -289,6 +289,53 @@ make test   # full pytest suite
 See [Developing](#developing) below for more on these, including
 single-question diagnostic commands for retrieval and classification.
 
+## Deployment
+
+A live demo instance runs on AWS. The path there, and why it looks the
+way it does:
+
+- **Image.** `Dockerfile` builds a Python 3.12 image (matching this
+  project's pinned dependency chain) containing the app code and a
+  pre-built Chroma index. The index is deliberately *not* built inside
+  `docker build` itself -- indexing needs `OPENAI_API_KEY`, and the
+  image build shouldn't need a secret to produce a valid, reusable layer
+  history. It's built one step earlier instead, in CI.
+- **Build pipeline.** `buildspec.yml` drives AWS CodeBuild: install
+  dependencies, build the Chroma index (`OPENAI_API_KEY` supplied to
+  CodeBuild directly from AWS Systems Manager Parameter Store, never
+  written to disk or baked into the image), then build and push the
+  Docker image to a private ECR repository.
+- **Compute.** The image runs on a single EC2 instance (Ubuntu 24.04,
+  `t3.small`). App Runner was the original target -- a managed container
+  service needs no server to patch or size -- but this AWS account hit a
+  new-account hold that blocks App Runner service creation regardless of
+  IAM permissions, so the fallback was a plain EC2 instance pulling the
+  same image from ECR. `deploy/aws-setup/ec2-user-data.sh` is the
+  instance's entire bootstrap: install Docker, pull the image, fetch
+  `OPENAI_API_KEY` and the `JIRA_*` secrets from SSM Parameter Store, and
+  run the container.
+- **Secrets.** Every secret the app needs at build time or run time lives
+  in SSM Parameter Store as a `SecureString`, under `/smartdesk-ai/*`,
+  and is pulled on demand by an IAM role scoped to exactly that path --
+  never hardcoded, never committed, never passed through this
+  repository.
+- **HTTPS.** The instance has no purchased domain, so it uses
+  [sslip.io](https://sslip.io), a public DNS service that resolves a
+  hostname like `<ip-with-dashes>.sslip.io` straight to that IP. That's
+  enough for [Caddy](https://caddyserver.com/) to complete a normal
+  Let's Encrypt HTTP-01 challenge and obtain a real, browser-trusted
+  certificate -- not a self-signed one -- reverse-proxying HTTPS traffic
+  to the app's own HTTP port.
+- **Everything in `deploy/aws-setup/`** is the actual IAM policy
+  documents, EC2 bootstrap script, and one-off scripts used to stand this
+  up -- kept as a record of the setup, not something `make` runs.
+
+This is a demo deployment, not a production one: a single instance with
+no auto-scaling, no load balancer, and no persistent volume (a container
+restart loses the SQLite-backed conversation state and employee memory
+described in [Architecture](#architecture), though not the Chroma index,
+which is baked into the image).
+
 ## Design decisions
 
 Each of these is a point where a simpler option was tried or considered
