@@ -5,6 +5,9 @@ env:
     AWS_DEFAULT_REGION: "us-east-1"
 
 phases:
+  install:
+    runtime-versions:
+      python: 3.12
   pre_build:
     commands:
       - echo "Logging in to ECR..."
