@@ -1,0 +1,11 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "snap start --enable caddy",
+      "sleep 8",
+      "snap services caddy"
+    ]
+  }
+}

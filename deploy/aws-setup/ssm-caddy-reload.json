@@ -1,0 +1,11 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "/snap/bin/caddy reload --config /var/snap/caddy/common/Caddyfile --adapter caddyfile --address localhost:2019",
+      "sleep 2",
+      "/snap/bin/caddy adapt --config /var/snap/caddy/common/Caddyfile --adapter caddyfile | head -c 2000"
+    ]
+  }
+}

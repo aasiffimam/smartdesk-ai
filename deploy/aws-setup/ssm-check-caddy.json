@@ -1,0 +1,15 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "snap services caddy",
+      "echo '---units---'",
+      "systemctl list-units --all | grep -i caddy || true",
+      "echo '---journal---'",
+      "journalctl -u snap.caddy.caddy -n 60 --no-pager || journalctl --no-pager -n 60 | grep -i caddy || true",
+      "echo '---cat caddyfile---'",
+      "cat /var/snap/caddy/common/Caddyfile"
+    ]
+  }
+}

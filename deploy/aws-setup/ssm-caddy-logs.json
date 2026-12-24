@@ -1,0 +1,11 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "snap services caddy",
+      "echo '---logs---'",
+      "snap logs caddy -n 80"
+    ]
+  }
+}

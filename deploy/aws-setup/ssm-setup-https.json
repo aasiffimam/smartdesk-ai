@@ -1,0 +1,15 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "set -e",
+      "snap install caddy",
+      "mkdir -p /var/snap/caddy/common",
+      "cat > /var/snap/caddy/common/Caddyfile << 'CADDYEOF'\n98-92-236-27.sslip.io {\n  reverse_proxy localhost:8000\n}\nCADDYEOF",
+      "snap restart caddy",
+      "sleep 5",
+      "systemctl status snap.caddy.caddy --no-pager || true"
+    ]
+  }
+}
