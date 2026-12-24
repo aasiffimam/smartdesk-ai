@@ -19,3 +19,7 @@ employee_memory.db
 # Claude Code tooling state -- local dev-server config and session lock,
 # not project config other contributors need
 .claude/
+
+# Local demo video recordings for the capstone submission -- large binary
+# files that don't belong in git; uploaded/submitted separately
+.demo_videos/

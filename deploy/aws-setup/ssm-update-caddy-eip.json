@@ -1,0 +1,12 @@
+{
+  "InstanceIds": ["i-0c59466e9f349624c"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": [
+      "cat > /var/snap/caddy/common/Caddyfile << 'CADDYEOF'\n3-212-66-226.sslip.io {\n  reverse_proxy localhost:8000\n}\nCADDYEOF",
+      "/snap/bin/caddy reload --config /var/snap/caddy/common/Caddyfile --adapter caddyfile --address localhost:2019",
+      "sleep 2",
+      "cat /var/snap/caddy/common/Caddyfile"
+    ]
+  }
+}
